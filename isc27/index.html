@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalable Infrastructures Workshop 2027 – Communication, I/O, and Storage at Scale</title>
+<meta name="description" content="Seventh Workshop on Communication, I/O, and Storage at Scale on Next-Generation Platforms. In conjunction with ISC HPC 2027, June 11, 2027, Hamburg, Germany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef3f6;
+    --panel: #ffffff;
+    --ink: #10242f;
+    --muted: #4a606c;
+    --line: #c5d3db;
+    --link: #1f4fe0;
+    --signal: #b85c00;
+    --fabric: #1f4fe0;
+    --pulse: #e08a00;
+    --head: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f1d26;
+      --panel: #162834;
+      --ink: #e6eef2;
+      --muted: #9db2bd;
+      --line: #2b4352;
+      --link: #7fa2ff;
+      --signal: #ffb15c;
+      --fabric: #7fa2ff;
+      --pulse: #ffb15c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--pulse); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; gap: 1.4rem; overflow-x: auto; padding-top: .8rem; padding-bottom: .8rem; }
+  nav a { font-family: var(--head); font-weight: 500; font-size: .98rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  nav a:hover { color: var(--link); text-decoration: underline; }
+
+  header.hero { padding: 3.5rem 0 2rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; }
+  .kicker { font-family: var(--head); font-weight: 500; color: var(--signal); margin: 0 0 .8rem; font-size: 1.05rem; }
+  h1 {
+    font-family: var(--head); font-weight: 700;
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height: 1.08; letter-spacing: -.02em;
+    margin: 0 0 1.2rem;
+  }
+  .meta { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.05rem; }
+  .meta strong { color: var(--ink); font-weight: 600; }
+  .btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .btn {
+    font-family: var(--head); font-weight: 700; font-size: 1rem;
+    padding: .7rem 1.2rem; border-radius: 6px; text-decoration: none;
+    border: 2px solid var(--ink); color: var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:hover { transform: translateY(-1px); }
+
+  #fabric { width: 100%; height: auto; display: block; }
+  #fabric .link { stroke: var(--line); stroke-width: 2; }
+  #fabric .node rect, #fabric .node circle { fill: var(--panel); stroke: var(--fabric); stroke-width: 2; }
+  #fabric .node text { font-family: var(--head); font-size: 12px; fill: var(--ink); text-anchor: middle; font-weight: 500; }
+  #fabric .packet { fill: var(--pulse); }
+
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--head); font-size: 1.9rem; letter-spacing: -.01em; margin: 0 0 1.2rem; line-height: 1.2; }
+  h3 { font-family: var(--head); font-size: 1.2rem; margin: 2rem 0 .6rem; }
+  p { margin: 0 0 1.1rem; max-width: 68ch; }
+  ul.plain { padding-left: 1.2rem; max-width: 68ch; }
+  ul.plain li { margin-bottom: .6rem; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  dl.lengths { margin: 0; max-width: 68ch; }
+  dl.lengths div { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  dl.lengths dt { font-family: var(--head); font-weight: 700; }
+  dl.lengths dd { margin: .15rem 0 0; color: var(--muted); }
+
+  ol.timeline { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--fabric); max-width: 720px; }
+  ol.timeline li { position: relative; padding: 0 0 1.5rem 1.6rem; }
+  ol.timeline li::before {
+    content: ""; position: absolute; left: -9px; top: .45rem;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--paper); border: 3px solid var(--fabric);
+  }
+  ol.timeline li.key::before { background: var(--pulse); border-color: var(--pulse); }
+  ol.timeline time { font-family: var(--head); font-weight: 700; display: block; }
+  ol.timeline span { color: var(--muted); }
+
+  .people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem 2rem; }
+  .people li { border-top: 1px solid var(--line); padding-top: .6rem; }
+  .people b { font-family: var(--head); display: block; font-weight: 700; }
+  .people small { color: var(--muted); font-size: 1rem; }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin: 0; }
+  .keywords li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: .2rem .9rem; font-size: 1rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 1rem; }
+
+  @media (max-width: 800px) {
+    .hero-grid, .two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Page sections">
+  <div class="wrap">
+    <a href="#about">About</a>
+    <a href="#format">Format</a>
+    <a href="#submissions">Call for submissions</a>
+    <a href="#dates">Important dates</a>
+    <a href="#review">Review</a>
+    <a href="#people">Organizers &amp; committee</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">In conjunction with ISC HPC 2027</p>
+      <h1>Seventh Workshop on Communication, I/O, and Storage at Scale on Next-Generation Platforms</h1>
+      <p class="meta"><strong>Scalable Infrastructures</strong><br>
+        June 11, 2027, in person at ISC 2027, Hamburg, Germany</p>
+      <div class="btns">
+        <a class="btn primary" href="#submissions">Call for submissions</a>
+        <a class="btn" href="#dates">Important dates</a>
+      </div>
+    </div>
+    <svg id="fabric" viewBox="0 0 440 340" role="img" aria-label="Diagram of a compute node with CPU and GPU, linked through a high-speed fabric to a DPU, a parallel file system and an object store">
+      <g id="links"></g>
+      <g id="nodes"></g>
+      <g id="packets"></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <h2>About the workshop</h2>
+    <p>Next-generation HPC platforms have to deal with increasing heterogeneity in their subsystems. These include internal high-speed fabrics for inter-node communication; storage systems integrated with programmable data processing units (DPUs) and infrastructure processing units (IPUs) to support software-defined networks; traditional storage infrastructures with global parallel POSIX-based filesystems complemented by scalable object stores; and heterogeneous compute nodes configured with a diverse spectrum of CPUs and accelerators (GPU, FPGA, AI processors) with complex intra-node communication.</p>
+    <p>The workshop is for system architects, code developers, research scientists, system providers, and industry experts who want to learn how next-generation hardware and software for communication, I/O, and storage fit together to support HPC and data analytics at the systems level, and how to use them effectively. It offers a chance to assess technology roadmaps for AI and HPC at scale, share experiences with early product releases, and give feedback to technology experts.</p>
+    <p>The overall goal is to make the ISC community aware of the growing complexity and heterogeneity of upcoming communication, I/O, and storage subsystems, and to examine how these components contribute to scalability in both AI and HPC workloads.</p>
+    <h3>Keywords</h3>
+    <ul class="keywords">
+      <li>high-performance fabrics</li>
+      <li>data and infrastructure processing units</li>
+      <li>scalable object stores as HPC storage subsystems</li>
+      <li>heterogeneous data processing</li>
+      <li>holistic system view on scalable HPC infrastructures</li>
+    </ul>
+  </div>
+</section>
+
+<section id="format">
+  <div class="wrap">
+    <h2>Workshop format</h2>
+    <p>The program has a keynote, full talks (30 minutes), and lightning talks (10–15 minutes). In-person presentations are preferred. Pre-recorded videos are allowed only in exceptional cases.</p>
+    <p>Workshop day is <strong>Friday, June 11, 2027, 9:00 a.m. – 6:00 p.m.</strong> The morning or afternoon slot is still to be confirmed.</p>
+  </div>
+</section>
+
+<section id="submissions">
+  <div class="wrap">
+    <h2>Call for submissions</h2>
+    <p>Submissions close on <strong>March 13, 2027, AoE</strong>. Submit through the <a href="http://ssl.linklings.net/conferences/isc_hpc">ISC Submission Portal</a>. All source files must be submitted.</p>
+    <p>Proceedings for workshops that have them are published in <a href="https://www.sciencedirect.com/journal/future-generation-computer-systems">Future Generation Computer Systems (FGCS)</a>, Elsevier. FGCS has a CiteScore of 17.1 and an Impact Factor of 6.1.</p>
+
+    <div class="two">
+      <div>
+        <h3>Format and templates</h3>
+        <p>Papers use the two-column LaTeX format with the FGCS templates:</p>
+        <ul class="plain">
+          <li><a href="https://isc-hpc.com/wp-content/uploads/2026/08/ISC2027_Workshop-Paper-LaTeX-Templates.zip">Templates (zip)</a></li>
+          <li><a href="https://isc-hpc.com/wp-content/uploads/2026/08/ISC2027_FGCS-LaTeX_Preview.pdf">Preview (PDF)</a></li>
+          <li><a href="https://isc-hpc.com/wp-content/uploads/2026/08/ISC2027_FGCS-LaTeX_Preview.docx">Preview (DOCX)</a></li>
+        </ul>
+        <p>Authors must read <a href="https://www.sciencedirect.com/journal/future-generation-computer-systems/publish/guide-for-authors">Elsevier’s Instructions for Authors of Proceedings</a> and <a href="https://www.elsevier.com/about/policies-and-standards/publishing-ethics">Elsevier Publishing Ethics</a>.</p>
+      </div>
+      <div>
+        <h3>Paper length</h3>
+        <dl class="lengths">
+          <div><dt>Regular papers</dt><dd>7–10 pages, excluding references. Up to 2 extra pages after review to address reviewer comments.</dd></div>
+          <div><dt>Short papers</dt><dd>4–6 pages, excluding references. Up to 1 extra page after review to address reviewer comments.</dd></div>
+          <div><dt>Under 4 pages</dt><dd>Not included in the proceedings.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <h3>Topics of interest</h3>
+    <p>Topics include, but are not limited to:</p>
+    <ul class="plain">
+      <li>A holistic view of the performance of next-generation platforms, with emphasis on communication, I/O, and storage at scale</li>
+      <li>Application-driven performance analysis with various HPC fabrics</li>
+      <li>Emerging networking technologies in HPC environments, such as Ultra Ethernet, software-defined networks, in-network computing, and programmable networking devices (DPUs, IPUs)</li>
+      <li>Experiences with emerging scalable storage concepts, for example object stores using next-generation HPC fabrics</li>
+      <li>Performance tuning on heterogeneous platforms from multiple vendors, including the impact of I/O and storage</li>
+      <li>Best-practice solutions for application programming with complex communication, I/O, and storage at scale</li>
+    </ul>
+  </div>
+</section>
+
+<section id="dates">
+  <div class="wrap">
+    <h2>Important dates</h2>
+    <ol class="timeline">
+      <li class="key"><time datetime="2027-03-13">March 13, 2027</time><span>Deadline for submissions (AoE)</span></li>
+      <li><time datetime="2027-04-09">April 9, 2027</time><span>Final acceptance notification (AoE)</span></li>
+      <li><time datetime="2027-04-23">April 23, 2027</time><span>Camera-ready submission deadline</span></li>
+      <li><time datetime="2027-06-10">June 10, 2027</time><span>Camera-ready presentation</span></li>
+      <li class="key"><time datetime="2027-06-11">June 11, 2027</time><span>Workshop day, 9:00 a.m. – 6:00 p.m. (morning or afternoon slot to be confirmed)</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="review">
+  <div class="wrap">
+    <h2>Review process</h2>
+    <p>All submissions within the scope of the workshop are peer-reviewed. They need to show high-quality results, originality and new insights, technical strength, and correctness.</p>
+    <p>The review is single-blind: reviewers know who the authors are. Reviewers from the Program Committee are assigned to avoid conflicts of interest.</p>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <h2>Organizers</h2>
+    <ul class="people">
+      <li><b>Steffen Christgau</b><small>Zuse Institute Berlin</small></li>
+      <li><b>David Martin</b><small>Lawrence Berkeley National Laboratory</small></li>
+      <li><b>Amit Ruhela</b><small>Texas Advanced Computing Center (TACC)</small></li>
+      <li><b>Hatem Ltaief</b><small>King Abdullah University of Science &amp; Technology</small></li>
+    </ul>
+
+    <h2 style="margin-top:3rem">Program committee</h2>
+    <ul class="people">
+      <li><b>R. Glenn Brook</b><small>Cornelis Networks</small></li>
+      <li><b>Toshihiro Hanawa</b><small>The University of Tokyo</small></li>
+      <li><b>Clayton Hughes</b><small>Sandia National Laboratories</small></li>
+      <li><b>Nalini Kumar</b><small>Intel Corporation</small></li>
+      <li><b>James Lin</b><small>Shanghai Jiao Tong University</small></li>
+      <li><b>Hatem Ltaief</b><small>King Abdullah University of Science &amp; Technology</small></li>
+      <li><b>David Martin</b><small>Northwestern University</small></li>
+      <li><b>Christopher Mauney</b><small>Los Alamos National Laboratory</small></li>
+      <li><b>John Pennycook</b><small>Intel Corporation</small></li>
+      <li><b>Amit Ruhela</b><small>Texas Advanced Computing Center (TACC), The University of Texas at Austin</small></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>For general questions, write to <a href="mailto:events@ixpug.org">events@ixpug.org</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Workshop held in conjunction with ISC HPC 2027, Hamburg, Germany.</div>
+</footer>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var nodes = [
+    { id: "cpu",  x: 70,  y: 60,  w: 80, h: 40, label: "CPU" },
+    { id: "gpu",  x: 70,  y: 140, w: 80, h: 40, label: "GPU / AI" },
+    { id: "fpga", x: 70,  y: 220, w: 80, h: 40, label: "FPGA" },
+    { id: "fab",  x: 220, y: 140, r: 36,        label: "Fabric" },
+    { id: "dpu",  x: 370, y: 60,  w: 80, h: 40, label: "DPU / IPU" },
+    { id: "pfs",  x: 370, y: 140, w: 80, h: 40, label: "Parallel FS" },
+    { id: "obj",  x: 370, y: 220, w: 80, h: 40, label: "Object store" }
+  ];
+  var links = [["cpu","fab"],["gpu","fab"],["fpga","fab"],["fab","dpu"],["fab","pfs"],["fab","obj"]];
+  var byId = {}; nodes.forEach(function (n) { byId[n.id] = n; });
+
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  var gl = document.getElementById("links"),
+      gn = document.getElementById("nodes"),
+      gp = document.getElementById("packets");
+
+  links.forEach(function (l) {
+    var a = byId[l[0]], b = byId[l[1]];
+    el("line", { class: "link", x1: a.x, y1: a.y, x2: b.x, y2: b.y }, gl);
+  });
+
+  nodes.forEach(function (n) {
+    var g = el("g", { class: "node" }, gn);
+    if (n.r) {
+      el("circle", { cx: n.x, cy: n.y, r: n.r }, g);
+      var t = el("text", { x: n.x, y: n.y + 4 }, g); t.textContent = n.label;
+    } else {
+      el("rect", { x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 6 }, g);
+      var t2 = el("text", { x: n.x, y: n.y + 4 }, g); t2.textContent = n.label;
+    }
+  });
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  var packets = links.map(function (l, i) {
+    return {
+      a: byId[l[0]], b: byId[l[1]],
+      t: (i * 0.17) % 1,
+      speed: 0.004 + (i % 3) * 0.0015,
+      dir: i < 3 ? 1 : 1,
+      c: el("circle", { class: "packet", r: 4 }, gp)
+    };
+  });
+
+  function frame() {
+    packets.forEach(function (p) {
+      p.t += p.speed;
+      if (p.t > 1) p.t = 0;
+      p.c.setAttribute("cx", p.a.x + (p.b.x - p.a.x) * p.t);
+      p.c.setAttribute("cy", p.a.y + (p.b.y - p.a.y) * p.t);
+    });
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
