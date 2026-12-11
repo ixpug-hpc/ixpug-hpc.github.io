@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Efficient Checkpointing System for Large Machine Learning Model Training | IXPUG</title>
+<meta name="description" content="As machine learning models increase in size and complexity rapidly, the cost of checkpointing in ML training became a bottleneck in storage and…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/" aria-current="page">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><p class="lede" style="margin:0"><a href="/resources/">All resources</a></p><h1>An Efficient Checkpointing System for Large Machine Learning Model Training</h1></div></header>
+<main class="wrap prose" style="padding-bottom:2rem"><p>As machine learning models increase in size and complexity rapidly, the cost of checkpointing in ML training became a bottleneck in storage and performance (time). For example, the latest GPT-4 model has massive parameters at the scale of 1.76 trillion. It is highly time and storage consuming to frequently writes the model to checkpoints with more than 1 trillion floating point values to storage. This work aims to understand and attempt to mitigate this problem. First, we characterize the checkpointing interface in a collection of representative large machine learning/language models with respect to storage consumption and performance overhead. Second, we propose the two optimizations: i) A periodic cleaning strategy that periodically cleans up outdated checkpoints to reduce the storage burden; ii) A data staging optimization that coordinates checkpoints between local and shared file systems for performance improvement.</p><p><a class="btn primary" href="/resources/download/an-efficient-checkpointing-system-for-large-machine-learning-model-training.pdf">Download</a></p><dl class="facts"><dt>Event Name</dt><dd><p> SC24 IXPUG Workshop</p></dd>
+<dt>Keywords</dt><dd><p>checkpointing,large machine learning (ML) models,LLM,LLMs,staging,periodic cleaning,large ML model training,checkpointing optimization strategies,GPT-2 variants</p></dd>
+<dt>Video Name</dt><dd><p>
+<a href="/"></a> </p></dd>
+</dl></main>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+
+</body>
+</html>

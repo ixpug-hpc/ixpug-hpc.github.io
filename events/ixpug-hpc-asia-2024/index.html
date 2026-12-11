@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IXPUG Workshop at HPC Asia 2024 | IXPUG</title>
+<meta name="description" content="IXPUG Workshop at HPC Asia 2024 Conference Dates: January 25-27, 2024 Workshop Date: January 25, 2024 from 9:00 a.m. – 12:30 p.m. local Nagoya time…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/" aria-current="page">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><h1>IXPUG Workshop at HPC Asia 2024</h1></div></header>
+<main class="wrap prose" style="padding-bottom:2rem">
+<div>
+<h2>IXPUG Workshop at HPC Asia 2024</h2>
+<hr/>
+<p><strong>Conference Dates:</strong> January 25-27, 2024</p>
+<p><strong>Workshop Date:</strong> January 25, 2024 from 9:00 a.m. – 12:30 p.m. local Nagoya time (GMT+9)</p>
+<p><strong>Location: <a href="https://sighpc.ipsj.or.jp/HPCAsia2024/" rel="noopener" title="HPC Asia 2024">HPC Asia 2024</a></strong> — The International Conference on HPC in Asia-Pacific Region, Nagoya, Japan</p>
+<p><strong>Registration:</strong> To attend, register via <strong><a href="https://sighpc.ipsj.or.jp/HPCAsia2024/" rel="noopener">HPC Asia 2024</a></strong></p>
+<p><strong>Event Description:</strong> The Intel eXtreme Performance Users Group (IXPUG) is an active community-led forum for sharing industry best practices, techniques, tools, etc., for maximizing efficiency on Intel platforms and products. IXPUG Workshop at HPC Asia 2024 is an open workshop on high-performance computing applications, systems, and architecture with Intel technologies. This is a half-day workshop with invited talks and contributed papers. The workshop aims to bring together software developers and technology experts to share challenges, experiences, and best-practice methods for the optimization of HPC, Machine Learning, and Data Analytics workloads on Intel® Xeon® processors, Intel® Xeon® CPU Max Series, Intel® Data Center GPU Max Series, Intel® Gaudi®, Intel® FPGAs, and any related hardware/software platforms. The workshop will cover application performance, and scalability challenges at all levels — from intra-node performance up to large-scale compute systems. Any research aspect related to Intel HPC and AI products is welcome to be presented in this workshop.</p>
+<p><strong>Workshop Agenda:</strong> All times are shown in JST/ Japanese Standard Time, GMT+9</p>
+<p><strong>Jan. 25:</strong></p>
+<p>9:00-9:10: <strong>Opening Remarks</strong><br/>Toshihiro Hanawa, Workshop Chair (The University of Tokyo)</p>
+<p><strong>Session 1:</strong></p>
+<p>9:10-9:40 <strong>Keynote: Numerical Weather Prediction Activities in Japan Meteorological Agency</strong><br/>Presenter: Junichi Ishida (Japan Meteorological Agency)<br/>Abstract: <em>The Japan Meteorological Agency (JMA) is responsible for the accurate provision of disaster prevention weather information. JMA uses a numerical weather prediction to produce information on the atmosphere and oceans. In light of recent disasters caused by typhoons and heavy rains, JMA is developing better NWP system for the better forecast. The use of HPC is important in order to release information as quickly as possible to contribute to disaster prevention, as the large volume of calculations required for NWP. In today's presentation, I will explain the JMA's efforts to utilize HPC in NWP.</em></p>
+<p>9:40-10:00 <strong>Performance Evaluation of the Fourth-Generation Xeon with Different Memory Characteristics</strong><br/>Presenters: Keiichiro Fukazawa, Riki Takahashi (Kyoto University)<br/>Abstract: <em>At the Supercomputer System of Academic Center for Computing and Media Studies Kyoto University, the fourth-generation Xeon (code-named Sapphire Rapids) is employed. The system consists of two subsystems—one equipped solely with high-bandwidth memory, HBM2e, and the other with a large DDR5 memory capacity. Using benchmark applications, a performance evaluation of systems with each type of memory was conducted. Additionally, the study employed a real application, the electromagnetic fluid code, to investigate how application performance varies based on differences in memory characteristics. The results confirm the performance improvement due to the high bandwidth of HBM2e. However, it was also observed that the efficiency is lower when using HBM2e, and the effects of cache memory optimization are relatively minimal.</em></p>
+<p>10:00-10:20 <strong>MPI-Adapter2: An Automatic ABI Translation Library Builder for MPI Application Binary Portability</strong><br/>Presenters: Shinji Sumimoto, Toshihiro Hanawa (The University of Tokyo), Kengo Nakajima (The University of Tokyo/RIKEN CCS)<br/>Abstract: <em>This paper proposes an automatic MPI ABI (Application Binary Interface) translation library builder named MPI-Adapter2. The container-based job environment is becoming widespread in computer centers. However, when a user uses the container image in another computer center, the container with MPI binary may not work because of the difference in the ABI of MPI libraries. The MPI-Adapter2 enables to building of MPI ABI translation libraries automatically from MPI libraries. MPI-Adapter2 can build MPI ABI translation libraries not only between different MPI implementations, such as Open MPI, MPICH, and Intel MPI but also between different versions of MPI implementation. We have implemented and evaluated MPI-Adapter2 among several versions of Intel MPI, MPICH, MVAPICH, and Open MPI using NAS parallel benchmarks and pHEAT-3D, and found that MPI-Adapter2 worked fine except for Open MPI ver. 4 binary on Open MPI ver. 2 on IS of NAS parallel benchmarks, because of the difference in MPI object size. We also evaluated the pHEAT-3D binary compiled by Open MPI ver.5 using MPI-Adapter2 up to 1024 processes with 128 nodes. The performance overhead between MPI-Adapter2 and Intel native evaluation was 1.3%.</em></p>
+<p>(10:20-10:40 Coffee break)</p>
+<p><strong>Session 2:</strong></p>
+<p>10:40-11:10 <strong>Using Intel oneAPI for Multi-hybrid Acceleration Programming with GPU and FPGA Coupling</strong><br/>Presenters: Wentao Liang, Norihisa Fujita, Ryohei Kobayashi, Taisuke Boku (University of Tsukuba)<br/>Abstract: <em>Intel oneAPI is a programming framework that accepts various accelerators such as GPUs, FPGAs, and multi-core CPUs, with a focus on HPC applications. Users can apply their code written in a single language, DPC++, to this heterogeneous programming environment. However, in practice, it is not easy to apply to different accelerators, especially for non-Intel devices such as NVIDIA and AMD GPUs. We have successfully constructed a oneAPI environment set to utilize the single DPC++ programming to handle true multi-hetero acceleration including NVIDIA GPU and Intel FPGA simultaneously. In this paper, we will show how this is done and what kind of applications can be targeted.</em></p>
+<p>11:10-11:30 <strong>Optimize Efficiency of Utilizing Systems by Dynamic Core Binding</strong><br/>Presenters: Masatoshi Kawai, Tetsuya Hoshino (Nagoya University), Akihiro Ida (JAMSTEC), Toshihiro Hanawa (The University of Tokyo)<br/>Abstract: <em>Load balancing at both the process and thread levels is imperative for minimizing application computation time in the context of MPI/OpenMP hybrid parallelization. This necessity arises from the constraint that, within a typical hybrid parallel environment, an </em><em>identical number of cores is bound to each process. Dynamic Core Binding, however, adjusts the core binding based on the process's workload, thereby realizing load balancing at the core level. In prior research, we have implemented the DCB library, which has two </em><em>policies for computation time reduction or energy reduction. In this paper, we show that the two policies provided by the DCB library can be used together to achieve both computation time reduction and power consumption reduction.</em></p>
+<p>11:30-11:50 <strong>HPCnix: Make HPC Apps More Easier Like Shell Script</strong><br/>Presenters: Minoru Kanatsu (Toyota), Hiroshi Yamada (Tokyo University of Agriculture and Technology)<br/>Abstract: <em>In the area of high-performance computing (HPC), it is common to extract extreme computing performance by using an extremely </em><em>optimized framework without even an common OS APIs and frameworks for personal desktop. However, this makes the development </em><em>cost higher than normal application development, and also makes it difficult for beginners. This study shows that it is possible to </em><em>write HPC applications using semantics like the shell command pipeline in Unix, and proposes a simple application framework for </em><em>beginners in HPC, called HPCnix.</em></p>
+<p>11:50-12:20 <strong>Invited Talk: Application on the Argonne Aurora Exacale System</strong><br/>Presenter: Scott Parker (Argonne National Laboratory)<br/>Abstract: <em>Argonne National Laboratories Aurora Exascale system is in the process of being deployed and applications are beginning to make early use of the system. This talk will present an overview of the Aurora system, which is based on Intel's Data Center Max GPUs and CPUs, and will also discuss the multi-year process of preparing Argonne's Early Science Application (ESP) and Exascale Computing Project (ECP) application to run on the system. Early results and performance of ESP and ECP application running on Aurora will be presented.</em></p>
+<p>12:20-12:30 <strong>Closing</strong></p>
+
+<p><strong>Paper Topics of Interest:</strong> </p>
+<ul>
+<li>Applications of AI to HPC (Machine Learning / Deep Learning)</li>
+<li>GPU applications and system software</li>
+<li>Application porting and performance optimization</li>
+<li>Vectorization, memory, communications, thread, and process management</li>
+<li>Multi-node application experiences</li>
+<li>Programming models, algorithms, and methods</li>
+<li>Software environment and tools</li>
+<li>Benchmarking and profiling tools</li>
+<li>Visualization development</li>
+<li>FPGA applications and system software</li>
+</ul>
+<p><strong>Paper Submission:</strong> Paper submissions are welcomed via <strong><a href="https://easychair.org/cfp/ixpugworkshopathpcasia2024" rel="noopener">EasyChair</a></strong>. All papers must be original and not simultaneously submitted to another journal or conference. The following paper categories are welcome:</p>
+<ul>
+<li>Regular papers up to 18 pages with single column in PDF format including figures and references</li>
+<li>Short papers up to 10 pages with single column in PDF format including figures and references</li>
+<li>The paper format is described in the “Paper Submission” section of HPCAsia2024 at: <strong><a href="https://sighpc.ipsj.or.jp/HPCAsia2024/cfp.html" rel="noopener">https://sighpc.ipsj.or.jp/HPCAsia2024/cfp.html</a></strong><a href="https://sighpc.ipsj.or.jp/HPCAsia2024/cfp.html" rel="noopener"></a></li>
+</ul>
+<p>All accepted papers will be included in ACM Digital Library as a part of the HPC Asia 2024 Workshop Proceedings. For HPC Asia 2024, in order for papers accepted for the workshops to be published in the ACM Workshop Proceedings, the "paper type" of each paper is expected to be "abstract", "full paper", or "short paper". All paper types accepted by ACM are listed in the PDF file: <strong><a href="https://www.acm.org/binaries/content/assets/publications/taps/papertypes-csvfields-current.pdf" rel="noopener">https://www.acm.org/binaries/content/assets/publications/taps/papertypes-csvfields-current.pdf</a><br/></strong></p>
+<p><strong> Important Dates:</strong></p>
+<ul>
+<li>Paper due: <span>November 20, 2023 (AoE)</span></li>
+<li>Notification of Acceptance: <span>December 05, 2023 (AoE)</span></li>
+<li>Camera-ready papers due: <span>December 12, 2023 (AoE)</span></li>
+</ul>
+<div>
+<p><strong>Organizing Committee:</strong> Chair: Toshihiro Hanawa (The University of Tokyo)</p>
+</div>
+<p><strong>Program Committee:</strong> </p>
+<ul>
+<li>Aksel Alpay (Heidelberg University)</li>
+<li>Glenn Brook (Cornelis Networks)</li>
+<li>Steffen Christgau (Zuse Institute Berlin)</li>
+<li>Clay Hughes (Sandia National Laboratories)</li>
+<li>Nalini Kumar (Intel Corporation)</li>
+<li>James Lin (Shanghai Jiao Tong University)</li>
+<li>Hatem Ltaief (King Abdullah University of Science &amp; Technology)</li>
+<li>David Martin (Argonne National Laboratory)</li>
+<li>Christopher Mauney (Los Alamos National Laboratory)</li>
+<li>Amit Ruhela (Texas Advanced Computing Center (TACC))</li>
+</ul>
+<p>General questions should be sent to <a href="mailto:events@ixpug.org">events@ixpug.org</a></p>
+</div> </main>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+
+</body>
+</html>

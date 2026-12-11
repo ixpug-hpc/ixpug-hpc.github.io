@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | IXPUG</title>
+<meta name="description" content="Current and past IXPUG events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/" aria-current="page">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><h1>Events</h1>
+<p class="lede">Annual meetings, workshops, birds-of-a-feather sessions, users group meetings and webinars.</p></div></header>
+<section class="block"><div class="wrap"><h2>Coming up</h2><div class="grid" id="upcoming"></div></div></section>
+<section class="block"><div class="wrap">
+  <h2>Past events</h2>
+  <div class="controls" role="group" aria-label="Filter by event type"><span>Show</span>
+    <button class="chip" type="button" data-type="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-type="Workshop" aria-pressed="false">Workshops</button>
+    <button class="chip" type="button" data-type="BoF" aria-pressed="false">BoFs</button>
+    <button class="chip" type="button" data-type="Annual meeting" aria-pressed="false">Annual meetings</button>
+    <button class="chip" type="button" data-type="Users group" aria-pressed="false">Users group meetings</button>
+    <button class="chip" type="button" data-type="Webinar" aria-pressed="false">Webinars</button>
+  </div>
+  <div id="archive"></div>
+  <noscript><p>This list needs JavaScript.</p></noscript>
+</div></section>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+<script src="/assets/events.js"></script><script>
+renderUpcoming(document.getElementById("upcoming"));
+var arch=document.getElementById("archive");renderArchive(arch,"all");
+document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){
+ document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+ c.setAttribute("aria-pressed","true");renderArchive(arch,c.getAttribute("data-type"));});});
+</script>
+</body>
+</html>

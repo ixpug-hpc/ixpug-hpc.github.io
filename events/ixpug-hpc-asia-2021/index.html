@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IXPUG HPC Asia 2021 | IXPUG</title>
+<meta name="description" content="Conference Dates: January 20-22, 2021 Workshop Date: January 22, 2021 (Day-3; Korean Standard Time, GMT +9) Location: HPC Asia 2021 (International…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/" aria-current="page">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><h1>IXPUG HPC Asia 2021</h1></div></header>
+<main class="wrap prose" style="padding-bottom:2rem">
+<p><img alt="Kisti logo" src="/images/Kisti-logo.jpg"/></p>
+
+<p><span><strong>Conference Dates:</strong> January 20-22, 2021</span></p>
+<p><span><strong>Workshop Date:</strong> January 22, 2021 (Day-3; Korean Standard Time, GMT +9)</span></p>
+<p><strong><span>Location:</span></strong> <span><a href="http://www.hpcasia2021.org/" rel="noopener">HPC Asia 2021</a> (International Conference on HPC in Asia-Pacific Region), Jeju, South Korea<span>—<strong>Online Conference</strong></span></span></p>
+<p><span><strong>Event Description:</strong></span></p>
+<p><span>The Intel eXtreme Performance Users Group (IXPUG) is an active community-led forum for sharing industry best practices, techniques, tools, etc. for maximizing efficiency on Intel platforms and products. <strong>IXPUG Workshop at <a href="http://www.hpcasia2021.org/" rel="noopener">HPC Asia 2021</a></strong> is an open workshop on high-performance computing applications, systems, and architecture with Intel technologies. This is a half-day workshop with invited talks and contributed papers. The workshop aims to bring together software developers and technology experts to share challenges, experiences and best-practice methods for the optimization of HPC, Machine Learning, and Data Analytics workloads on Intel® Xeon® Scalable processors, Intel® Xeon Phi™ processors, Intel® FPGA, and any related hardware/software platforms. The workshop will cover application performance and scalability challenges at all levels - from intra-node performance up to large-scale compute systems. Any research aspect related to Intel HPC products is welcome to be presented in this workshop.</span></p>
+<p><span><strong>Workshop Agenda</strong></span></p>
+<p><span>All times are shown in KST (Korean Standard Time, GMT+9)</span></p>
+<table>
+<tbody>
+<tr>
+<td><strong>Time</strong></td>
+<td><strong>Title</strong></td>
+<td><strong>Author(s)</strong></td>
+<td><strong>Presentation</strong></td>
+</tr>
+<tr>
+<td>9:00</td>
+<td><strong>Opening Remarks</strong></td>
+<td>Taisuke Boku (Workshop co-chair, University of Tsukuba)</td>
+<td>
+<p><a href="/resources/opening-remarks-ixpug-workshop-at-hpc-asia-2021/">Presentation</a></p>
+<p><a href="https://youtu.be/o4azPUvjXds" rel="noopener">Recording</a> </p>
+</td>
+</tr>
+<tr>
+<td>9:10</td>
+<td>
+<p><strong>Keynote Address: Advancing HPC Together</strong></p>
+<p>HPC industry is undergoing a seismic shift and growth due to global Exascale initiatives, emergence of AI and accelerated migration of workloads to the Cloud. At the same time, increasing demands for high-performance data analytics and computational workloads have resulted in expanding ecosystems of diverse general purpose processors and accelerator technologies. In this talk, we discuss how Intel is addressing the needs of the HPC community with a comprehensive portfolio of products and technologies that are built on top of an open, scalable and standards-based ecosystem in order for the community to advance HPC together.</p>
+</td>
+<td>John K. Lee (Intel Corporation)</td>
+<td>
+<p><a href="/resources/keynote-address-advancing-hpc-together/">Presentation </a></p>
+<p><a href="https://youtu.be/K0-Ca_aJ8mI" rel="noopener">Recording</a></p>
+</td>
+</tr>
+<tr>
+<td>9:55</td>
+<td>
+<p><strong>High Performance Simulations of Quantum Transport using Manycore Computing</strong></p>
+<p>The Non-Equilibrium Green’s Function (NEGF) has been widely utilized in the field of nanoscience and nanotechnology to predict carrier transport behaviors in electronic device channels of sizes in a quantum regime. This work explores how much performance improvement can be driven for NEGF computations with unique features of manycore computing, where the core numerical step of NEGF computations involves a recursive process of matrix-matrix multiplication. The major techniques adopted for the performance enhancement are data-restructuring, matrix-tiling, thread-scheduling, and offload computing and we present in-depth discussion on why they are critical to fully exploit the power of manycore computing hardware including Intel Xeon Phi Knights Landing systems and NVIDIA general-purpose graphic processing unit (GPU) devices. Performance of the optimized algorithm has been tested in a single computing node, where the host is Xeon Phi 7210 that is equipped with two NVIDIA Quadro GV100 GPU devices. The target structure of NEGF simulations is a [100] silicon nanowire that consists of 100K atoms involving a 1000K×1000K complex Hamiltonian matrix. Through rigorous benchmark tests, we show, with optimization techniques whose details are elaborately explained, the workload can be accelerated almost by a factor of up to ∼20 compared to the unoptimized case.</p>
+</td>
+<td>Yosang Jeong, Hoon Ryu (KISTI)</td>
+<td>
+<p><a href="/resources/high-performance-simulations-of-quantum-transport-using-manycore-computing/">Presentation</a></p>
+<p><a href="https://youtu.be/VbFSqHzLjLs" rel="noopener">Recording</a> </p>
+</td>
+</tr>
+<tr>
+<td>10:25</td>
+<td>
+<p><strong>Distributed MLPerf ResNet50 Training on Intel Xeon Architectures with TensorFlow</strong></p>
+<p>MLPerf benchmarks, which measure training and inference performance of ML hardware and software, have published three sets of ML training results so far. In all sets of results, ResNet50v1.5 was used as a standard benchmark to showcase the latest developments on image recognition tasks. The latest MLPerf training round (v0.7) featured Intel’s submission with TensorFlow. In this paper, we describe the recent optimization work that enabled this submission. In particular, we enabled BFloat16 data type in ResNet50v1.5 model as well as in Intel-optimized TensorFlow to exploit full potential of 3rd generation Intel Xeon scalable processors that have built-in BFloat16 support. We also describe the performance optimizations as well as the state-of-the-art accuracy/convergence results of ResNet50v1.5 model, achieved with large-scale distributed training (with up to 256 MPI workers) with Horovod. These results lay great foundation to support future MLPerf training submissions with large scale Intel Xeon clusters.</p>
+</td>
+<td>Wei Wang, Niranjan Hasabnis (Intel Corporation)</td>
+<td>
+<p><a href="/resources/distributed-mlperf-resnet50-training-on-intel-xeon-architectures-with-tensorflow/">Presentation</a></p>
+<p><a href="https://youtu.be/y6yUH5r9mpc" rel="noopener">Recording</a> </p>
+</td>
+</tr>
+<tr>
+<td>10:55</td>
+<td>BREAK (20 min.)</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>11:15</td>
+<td>
+<p><strong>Invited Talk: oneAPI Industry Initiative for Accelerated Computing</strong></p>
+<p>The demands of high-performance data analytics and computational workloads have created demand for diverse integrated and attached accelerator technologies. While this unlocks potential of greater energy efficiency and improved time to results, architectural diversity can create both economic and technical challenges for application and framework developers. In this talk, we discuss the opportunity to create open, scalable and standardized interfaces to resolve these problems through the oneAPI initiative.</p>
+</td>
+<td>Joe Curley (Intel Corporation)</td>
+<td>
+<p><a href="/resources/invited-talk-oneapi-industry-initiative-for-accelerated-computing/">Presentation</a></p>
+<p><a href="https://youtu.be/Ad0egehy4_U" rel="noopener">Recording</a><a href="/resources/invited-talk-oneapi-industry-initiative-for-accelerated-computing/"></a></p>
+</td>
+</tr>
+<tr>
+<td>11:50</td>
+<td>
+<p><strong>Single-Precision Calculation of Iterative Refinement of Eigenpairs of a Real Symmetric-Definite Generalized Eigenproblem by Using a Filter Composed of a Single Resolvent</strong></p>
+<p>By using a filter, we calculate approximate eigenpairs of a real symmetric-definite generalized eigenproblem 𝐴v = 𝜆𝐵v whose eigenvalues are in a specified interval. In our experiments in this paper, the IEEE-754 single-precision floating-point (binary 32bit) number system is used for calculations. In general, a filter is constructed by using some resolvents R(𝜌) with different shifts 𝜌. For a given vector x, an action of a resolvent y := R(𝜌)x is given by solving a system of linear equations 𝐶(𝜌)y = 𝐵x for y, here the coefficient 𝐶(𝜌) =𝐴−𝜌𝐵 is symmetric. We assume to solve this system of linear equations by matrix factorization of 𝐶(𝜌), for example by the modified Cholesky method (𝐿𝐷𝐿^𝑇 decomposition method). When both matrices 𝐴 and 𝐵 are banded, 𝐶(𝜌) is also banded and the modified Cholesky method for banded system can be used to solve the system of linear equations. The filter we used is either a polynomial of a resolvent with a real shift, or a polynomial of an imaginary part of a resolvent with an imaginary shift. We use only a single resolvent to construct the filter in order to reduce both amounts of calculation to factor matrices and especially storage to hold factors of matrices. The most disadvantage when we use only a single resolvent rather than many is, such a filter have poor properties especially when compuation is made in single-precision. Therefore, approximate eigenpairs required are not obtained in good accuracy if they are extracted from the set of vectors made by an application of a combination of 𝐵-orthonormalization and filtering to a set of initial random vectors. However, experiments show approximate eigenpairs required are refined well if they are extracted from the set of vectors obtained by a few applications of a combination of 𝐵-orthonormalization and filtering to a set of initial random vectors.</p>
+</td>
+<td>Hiroshi Murakami (Tokyo Metropolitan University)</td>
+<td>
+<p><a href="/resources/single-precision-calculation-of-iterative-refinement-of-eigenpairs-of-a-real-symmetric-definite-generalized-eigenproblem-by-using-a-filter-composed/">Presentation</a></p>
+<p><a href="https://youtu.be/IwG1XfeNq5o" rel="noopener">Recording</a> </p>
+</td>
+</tr>
+<tr>
+<td>12:20</td>
+<td>
+<p><strong>A Comparison of Parallel Profiling Tools for Programs Utilizing the FFT</strong></p>
+<p>Performance monitoring is an important component of code optimization. Performance monitoring is also important for the beginning user, but can be difficult to configure appropriately. The overhead of the performance monitoring tools Craypat, FPMP, mpiP, Scalasca and TAU, are measured using default configurations likely to be chosen by a novice user and shown to be small when profiling Fast Fourier Transform based solvers for the Klein Gordon equation based on 2decomp&amp;FFT and on FFTE. Performance measurements help explain that despite FFTE having a more efficient parallel algorithm, it is not always faster than 2decom&amp;FFT because the complied single core FFT is not as fast as that in FFTW which is used in 2decomp&amp;FFT.</p>
+</td>
+<td>Brian Leu (Applied Dynamics International), Samar Aseeri (KAUST), Benson K. Muite (Kichakato Kizito)</td>
+<td>
+<p><a href="/resources/a-comparison-of-parallel-profiling-tools-for-programs-utilizing-the-fft/">Presentation</a></p>
+<p><a href="https://youtu.be/3ktsSG0-qmI" rel="noopener">Recording</a> </p>
+</td>
+</tr>
+<tr>
+<td>12:50</td>
+<td>
+<p><strong>Efficient Parallel Multigrid Method on Intel Xeon Phi Clusters</strong></p>
+<p>The parallel multigrid method is expected to play an important role in scientific computing on exa-scale supercomputer systems for solving large-scale linear equations with sparse matrices. Because solving sparse linear systems is a very memory-bound process, efficient method for storage of coefficient matrices is a crucial issue. In the previous works, authors implemented sliced ELL method to parallel conjugate gradient solvers with multigrid preconditioning (MGCG) for the application on 3D groundwater flow through heterogeneous porous media (pGW3D-FVM), and excellent performance has been obtained on large-scale multicore/manycore clusters. In the present work, authors introduced SELL-C-s to the MGCG solver, and evaluated the performance of the solver with various types of OpenMP/MPI hybrid parallel programing models on the Oakforest-PACS (OFP) system at JCAHPC using up to 1,024 nodes of Intel Xeon Phi. Because SELL-C-s is suitable for wide-SIMD architecture, such as Xeon Phi, improvement of the performance over the sliced ELL was more than 20%. This is one of the first examples of SELL-C-s applied to forward/backward substitutions in ILU-type smoother of multigrid solver. Furthermore, effects of IHK/McKernel has been investigated, and it achieved 11% improvement on 1,024 nodes.</p>
+</td>
+<td>Kengo Nakajima (the University of Tokyo), Balazs Gerofi (RIKEN R-CCS), Yutaka Ishikawa (RIKEN R-CCS), Masashi Horikoshi (Intel Corporation)</td>
+<td>
+<p><a href="/resources/efficient-parallel-multigrid-method-on-intel-xeon-phi-clusters/">Presentation</a></p>
+<p><a href="https://youtu.be/moAe8T4CzBY" rel="noopener">Recording</a> </p>
+</td>
+</tr>
+<tr>
+<td>13:05</td>
+<td><strong>Closing Remarks</strong></td>
+<td>Toshihiro Hanawa (Workshop co-chair, the University of Tokyo)</td>
+<td><a href="https://youtu.be/ybbv3L0DBq4" rel="noopener">Recording </a></td>
+</tr>
+</tbody>
+</table>
+
+<p><span><strong>Call for Papers (Closed)</strong><em><br/></em></span></p>
+<p><span>IXPUG is soliciting submissions for technical presentations on innovative work using Intel architecture from users in academia, industry, government/national labs, etc. describing original discoveries, experiences, and methods for obtaining efficient and scalable use of heterogeneous systems. IXPUG welcomes full papers up to 10 pages within 30 minutes presentation and also welcomes short papers up to 4 pages within 15 minutes presentation. <strong>Please submit your paper to IXPUG via EasyChair: <a href="https://easychair.org/cfp/IXPUGWorkshopatHPCAsia2021" rel="noopener">https://easychair.org/cfp/IXPUGWorkshopatHPCAsia2021</a>.</strong> We welcome any topics on Intel architecture, including but not limited to the following topics of interest:</span></p>
+<p><span><strong>Paper Topics of Interest:</strong></span></p>
+<ul>
+<li><span>Application porting and performance optimization</span></li>
+<li><span>Vectorization, memory, communications, thread and process management</span></li>
+<li><span>Multi-node application experiences</span></li>
+<li><span>Programming models, algorithms and methods</span></li>
+<li><span>Software environment and tools</span></li>
+<li><span>Benchmarking and profiling tools</span></li>
+<li><span>Visualization development</span></li>
+<li><span>FPGA applications and system softwares</span></li>
+</ul>
+<p><span><strong>Paper Format:</strong></span></p>
+<p><span>Authors are invited to submit technical papers of at most 10 pages (full paper) or 4 pages (short paper) in PDF format including figures, tables, and references. Papers should be formatted in the ACM Proceedings Style which can be obtained at: <a href="http://www.acm.org/publications/proceedings-template" rel="noopener">http://www.acm.org/publications/proceedings-template</a> </span></p>
+<p><span><strong>Important Dates:</strong></span></p>
+<ul>
+<li><span>Full paper <span>due: </span></span><span><span>November 6, 2020 (closed)</span></span></li>
+<li><span>Notification of acceptance: November 20, 2020</span></li>
+<li><span>Camera-ready due: November 30, 2020</span></li>
+<li><span>Workshop: Friday, January 22, 2020</span></li>
+</ul>
+<p><span><strong>Paper Submission Site: <a href="https://easychair.org/cfp/IXPUGWorkshopatHPCAsia2021" rel="noopener">https://easychair.org/cfp/IXPUGWorkshopatHPCAsia2021</a><br/></strong></span></p>
+<p><strong><span>Publication:</span></strong></p>
+<p><span>All accepted papers will be included in ACM Digital Library as a part of the HPC Asia 2021 Workshop Proceedings. Also, IXPUG Workshop at HPC Asia 2021 final presentations will be made accessible to download at <a href="/resources/">https://www.ixpug.org/resources.</a></span></p>
+<p><span><strong>Organizing Co-Chairs:</strong></span></p>
+<ul>
+<li><span>Taisuke Boku (University of Tsukuba)</span></li>
+<li><span>Toshihiro Hanawa (The University of Tokyo)</span></li>
+</ul>
+<p><span><strong>Program Committee:</strong></span></p>
+<ul>
+<li><span>Thomas Steinke (Zuse Intitute Berlin)</span></li>
+<li><span>R. Glenn Brook (University of Tennessee Knoxville)</span></li>
+<li><span>Richard Gerber (NERSC/Lawrence Berkeley National Laboratory)</span></li>
+<li><span>Clay Hughes (Sandia National Laboratory)</span></li>
+<li><span>David Keyes (King Abdullah University of Science &amp; Technology)</span></li>
+<li><span>Nalini Kumar (Intel Corporation)</span></li>
+<li><span>James Lin (Shanghai Jiao Tong University)</span></li>
+<li><span>David Martin (Argonne National Laboratory)</span></li>
+<li><span>Alberto Di Meglio (CERN openlab)</span></li>
+<li><span>Vladimir Mironov (Lomonosov Moscow State University)</span></li>
+<li><span>Sergi Siso (UK Science &amp; Technology Facilities Council)</span></li>
+</ul>
+<p><span>Questions?</span><span> All questions for workshop paper submission and organization should be sent to <a href="mailto:events@ixpug.org">events@ixpug.org</a>. </span><span>General questions should be sent to </span><a href="mailto:events@ixpug.org">events@ixpug.org</a><span>.</span></p> </main>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+
+</body>
+</html>

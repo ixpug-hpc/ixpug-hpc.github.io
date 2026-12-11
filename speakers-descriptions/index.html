@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speakers &amp; Descriptions | IXPUG</title>
+<meta name="description" content="Balint Joo More Lattice QCD on Xeon Phi Co-Processors I will discuss some recent progress in lattice QCD calculations, on the Xeon Phi architecture,…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><h1>Speakers &amp; Descriptions</h1></div></header>
+<main class="wrap prose" style="padding-bottom:2rem">
+<h4>Balint Joo</h4>
+<p><em>More Lattice QCD on Xeon Phi Co-Processors</em></p>
+<p>I will discuss some recent progress in lattice QCD calculations, on the Xeon Phi architecture, including production running on Stampede, and consider prospects for the future.</p>
+<hr/>
+<h4>CJ Newburn</h4>
+<p><em>HPC Programming for the Future</em></p>
+<p>How should we program for the future? How do we keep programming tractable for scientists, while giving tuners freedom to innovate and tuner performance for target systems? How can we give developers the freedom to lay out data as they wish, but still get good performance? Do we need to abandon standards to achieve this, or should we be stretching and influencing them? This talk will offer some insights on future directions in these areas.<br/><br/>Once developers tune performance within a node, it’s time to scale performance out across a cluster, whether it’s homogeneous or heterogeneous. What should libraries look like to best support that? What kinds of underlying plumbing is needed? We invite you to engage with us in exploring the requirements and implementation issues with your applications.</p>
+<hr/>
+<h4>DK Panda</h4>
+<p><em>MVAPICH2 and MVAPICH2-MIC (Tuesday)</em></p>
+<p>We will present the latest status (features and performance results) of MVAPICH2 and MVAPICH2-MIC libraries.<br/><br/><em>Supporting PGAS Programming Models (OpenSHMEM and UPC) on MIC</em> (Wednesday)<br/>We will present the challenges in supporting emerging PGAS programming models (OpenSHMEM and UPC) on MIC.</p>
+<hr/>
+<h4>Eric Stotzer</h4>
+<p><em>OpenMP 4.0 Acceleration</em><br/>Hardware and software advances in GPU, MIC, ARM and FPGA technologies have accelerated the need for a common many-threaded model for these accelerators. The OpenMP Language Committee has also accelerated its pace and is finalizing features for the 4.1 release that will provide a common threading model for many-core technologies.<br/><br/>Insights into some of the design decisions that went into the OpenMP accelerator model will be presented. Also, a preview of the OpenMP accelerator sub-committee's future releases for the OpenMP specification will be outlined and discussed.</p>
+<hr/>
+<h4>James Reinders</h4>
+<p><em>Tools, Standards and Books, oh my! Compilers, Libraries and VTune, oh my!</em><br/>Intel supports the Intel Xeon Phi Coprocessor development community with more tools, standards and books. James will talk about supporting Xeon Phi development with Intel's latest book projects (you can contribute!), standards additions and direction, compiler innovations and the case for explicit vectorization.</p>
+<hr/>
+<h4>Jeff Hammond</h4>
+<p><em>NWChem: The Next Generation</em><br/>NWChem was designed to be the computational chemistry package of the future, confronting the challenges of massive parallel distributed systems coincident with their appearance. Its parallel programming technology - Global Arrays - predates MPI 1.0, yet has impacted the development of both PGAS languages and the MPI standard to the present day, in particular, MPI-3. This talk considers the ongoing innovation of NWChem towards post-petascale, massively many-core supercomputing systems, especially Intel MIC systems. The essential role of portable HPC standards such as OpenMP 4 and MPI-3 is defended with bona fide scientific results.</p>
+<hr/>
+<h4>Jim Phillips</h4>
+<p><em>NAMD and Charm++ on Xeon Phi</em><br/>The parallel molecular dynamics code NAMD has been adapted to use the Xeon Phi co-processors on the TACC Stampede cluster. This was done with great assistance from Intel engineer David Kunzman, and is based on a clone of the offload infrastructure developed in NAMD for CUDA acceleration. This talk will present performance results and current challenges, as well as plans for NAMD on next-generation self-hosting Knights Landing processors.</p>
+<hr/>
+<h4>Martin Berzins</h4>
+<p><em>Large Scale Engineering Simulations on MultiCore and Heterogeneous Architectures Using the Unitah Framework</em><br/>The Uintah software framework is being used to compute solutions to a number of large scale applications by making use of an asynchronous task-based approach. Such simulations may be run on all of machines such as Mira and Blue Waters. The challenge of the next generation of large scale parallel machines requires the ability to adapt quickly to new heterogeneous architecture. The approach adopted here has three components one is a runtime system that can change the scheduling of tasks, the second is the use of domain specific languages to help in the development of new applications while the third is the possibility of transforming existing legacy code by using approaches such as Kokkos. We will survey developments in these areas and consider their advantages and disadvantages.</p>
+<hr/>
+<h4>Ravi Murty</h4>
+<p><em>MPSS: Current Enhancements, Plans and KNL</em><br/>This presentation will talk about the functional, performance and other enhancements being made in MPSS, the SW stack for the Intel Xeon Phi coprocessor. We also highlight some interesting investigations being conduction on the Linux kernel for KNC that will help in the future KNL processor. Finally we will look at what is planned for KNL in terms of HW and SW.</p>
+<hr/>
+<h4>Srinath Vadlamani</h4>
+<p><em>Efforts of Xeon Phi use for CESM</em></p>
+<p>We will present our experiences in porting CESM to Stampede's Xeon Phis. Besides the algorithm and code mapping, build system considerations and method of correctness verification will be covered. We will also present current performance relative to Xeon for specific CESM configurations and strategies for performance engineering.</p>
+<hr/>
+<h4>Thanh Phung</h4>
+<p><em>Charactering the communication profile of a large HPC workload targeted for Xeon Phi</em></p>
+<p>Success of good scaling for large HPC workloads from Xeon to Xeon Phi requires a good understanding not only on the floating points but also on the data parallel. In this talk, Intel Trace Analyzer and Collector (ITAC) and Intel MPI 5.0 will be discussed. ITAC tool is used to capture the details of communication profile for electronic manufacturing workloads like the Intel Tape-IN OMEN. Results show that OMEN is unique MPI-based workload with asynchronous communication that successfully overlaps the communication with computation throughout the execution to reduce the communication cost of sending/receiving very large number of 20-40MB message sizes. Intel MPI 5.0 for new MPI 3.0 API with optimization for scalable HW with unified memory and RDMA will also be briefly discussed as it will be required to port OMEN to Xeon Phi.</p>
+<hr/>
+<h4>Vince Betro</h4>
+<p><em>Applications Experiences and Training on Beacon, a Cray CS300-AC Equipped with Intel Xeon Phi Co-processors</em><br/>Given the growing popularity of accelerator-based supercomputing systems, it is beneficial for applications software programmers to have cognizance of the underlying platform and its workings while writing or porting their codes to a new architecture. In this work, the authors highlight experiences and knowledge gained from porting such codes as GROMACS, BLAST, VisIt, ENZO, H3D, GYRO, a BGK Boltzmann solver, HOMME-CAM, PSC, AWP-ODC, TRANSIMS, and ASCAPE to the Intel Xeon Phi architecture running on a Cray CS300-AC\tm Cluster Supercomputer named Beacon. Areas of optimization that bore the most performance gain are highlighted, and a set of metrics for comparison and lessons learned by the team at the National Institute for Computational Sciences Application Acceleration Center of Excellence is presented, with the intention that it can give new developers a head start in porting as well as a baseline for comparison of their own code's exploitation of fine and medium-grained parallelism. Additionally, topics regarding best practices in Xeon Phi training will be discussed.</p>
+<hr/>
+<h4>Dhananjay Brahme</h4>
+<p><em>Application Performance Enhancement on Xeon Phi</em></p>
+<p>While the applications running on Xeon is portable to Xeon Phi, the application performance engineers in TCS have experienced that porting performance from the Xeon to Xeon Phi architecture is not straightforward. The lower frequency and relatively simpler architecture of Xeon Phi CPU cores forces the programmer to stretch his thinking towards achieving better scaling. The TCS team is working on optimization of scientific and engineering applications on the Xeon Phi architecture specifically - molecular dynamics, CFD and ocean modeling. To begin with all the applications started with a baseline of below par performance on the Xeon Phi compared to their run time on a two socket Ivybridge server. While the work on scaling is still in progress, all the applications have so far achieved at least 100% speed up in execution over the initial baseline by enabling correct use of hardware features and software tools, API's &amp; their characteristics available on the Xeon Phi platform. This session is intended to share these experiences with the larger Xeon Phi user community. Also discussed will be desirable features in tools and software accompanying the Xeon Phi that can be of great help to application performance engineers.</p>
+<hr/> </main>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-gb" lang="en-gb" dir="ltr">
+<head>
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-TKTKT48');</script>
+	<!-- End Google Tag Manager -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    	    <base href="https://www.ixpug.org/" />
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<meta name="keywords" content="IXPUG, High Performance Computing, HPC, Phi-based HPC systems" />
+	<meta name="description" content="The Intel eXtreme Performance Users Group (IXPUG) is an independent users group whose mission is to provide a forum for the free exchange of information that enhances the usability and efficiency of scientific and technical applications running on large High Performance Computing (HPC) systems using the Intel architecture." />
+	<meta name="generator" content="Joomla! - Open Source Content Management" />
+	<title>Intel eXtreme Performance Users Group | IXPUG</title>
+	<link href="/templates/at_law/images/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+	<link href="//fonts.googleapis.com/css?family=Roboto:300,500,regular&amp;greek-ext,latin" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/sppagebuilder.css" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/settings.css" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/dynamic-captions.css" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/static-captions.css" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/default.css" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/bootstrap-select.css" rel="stylesheet" type="text/css" />
+	<link href="https://d29tbxcbtlbljy.cloudfront.net/ixpug/css/presetcloud.css" rel="stylesheet" type="text/css" class="preset" />
+	<style type="text/css">
+body{font-family:Roboto, sans-serif; font-weight:300; }h1{font-family:Roboto, sans-serif; font-weight:500; }h2{font-family:Roboto, sans-serif; font-weight:500; }h3{font-family:Roboto, sans-serif; font-weight:500; }h4{font-family:Roboto, sans-serif; font-weight:normal; }h5{font-family:Roboto, sans-serif; font-weight:normal; }h6{font-family:Roboto, sans-serif; font-weight:normal; }.template-options{position:fixed;top:130px;right:-240px;width:240px;background:#fff;-webkit-transition:right 400ms;transition:right 400ms;}.template-options.opened{right:0;box-shadow:0 0 5px rgba(0,0,0,0.2);-webkit-box-shadow:0 0 5px rgba(0,0,0,0.2);}.option-section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #f1f1f1;}.option-section:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0;}.option-section h4{color:#333;margin:0 0 10px;font-size:14px;line-height:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;}.option-section .checkbox{margin-bottom:0;}.options-inner{position:relative;padding:20px;}.helix3-toggler{position:absolute;top:0;left:-48px;display:inline-block;background:#fff;width:48px;height:48px;line-height:48px;text-align:center;font-size:24px;color:#000;box-shadow:0 0 5px rgba(0,0,0,0.2);-webkit-box-shadow:0 0 5px rgba(0,0,0,0.2);}.helix3-toggler:hover{color:#000;}.helix3-presets,.helix3-bg-images{list-style:none;padding:0;margin:-5px;}.helix3-presets li,.helix3-bg-images li{display:block;float:left;margin:5px;}.helix3-presets li a,.helix3-bg-images li a{display:block;width:42px;height:42px;border-radius:2px;float:left;}.helix3-bg-images li a img{width:100%;}.helix3-bg-images li.active a{border:3px solid #22b8f0;}.helix3-presets li.active a{-webkit-box-shadow:0 0 0 3px rgba(0,0,0,.2) inset;box-shadow:0 0 0 3px rgba(0,0,0,.2) inset;}
+.tp-caption a{font-size:16px!important;}
+.tp-caption.small_light_white, .small_light_white{color:#fff;font-family:Roboto!important;}
+#sp-top-bar{ background-color:#f5f5f5;color:#999999; }
+	</style>
+	<script src="/media/jui/js/jquery.min.js?6aa0360b728a20aa4b533b5ef1e4b4b1" type="text/javascript"></script>
+	<script src="/media/jui/js/jquery-noconflict.js?6aa0360b728a20aa4b533b5ef1e4b4b1" type="text/javascript"></script>
+	<script src="/media/jui/js/jquery-migrate.min.js?6aa0360b728a20aa4b533b5ef1e4b4b1" type="text/javascript"></script>
+	<script type="text/javascript">
+var at_law_template = "lt_law";
+var lt_stable_template_uri = "http://demo.agethemes.com/at-law/templates/at_law";
+
+jQuery(function($){$('.helix3-toggler').on('click',function(event){event.preventDefault();$(this).parent().parent().toggleClass('opened');});var presets=$('.helix3-presets').find('li');presets.each(function(){$(this).find('a').on('click',function(event){event.preventDefault();var currentPreset=$(this).parent().data('preset');presets.removeClass('active');$(this).parent().addClass('active');$('.sp-default-logo').removeAttr('src').attr('src',lt_stable_template_uri+'/images/presets/preset'+ currentPreset+'/logo.png');$('.sp-retina-logo').removeAttr('src').attr('src',lt_stable_template_uri+'/images/presets/preset'+ currentPreset+'/logo@2x.png');$('.preset').removeAttr('href').attr('href',lt_stable_template_uri+'/css/presets/preset'+ currentPreset+'.css');$.removeCookie(lt_stable_template+'_preset');$.cookie(lt_stable_template+'_preset','preset'+ currentPreset,{expires:1});});});$('#helix3-boxed').on('change',function(){if($(this).is(':checked')){$('body').addClass('layout-boxed');}else{$('body').removeClass('layout-boxed');}});$('.helix3-bg-images li').on('click',function(event){event.preventDefault();var $this=$(this);if($('#helix3-boxed').is(':checked')){$('body').removeAttr('style').css({'background':'url('+ $this.data('bg')+') no-repeat 50% 50%','background-attachment':'fixed','background-size':'cover'});$('.helix3-bg-images li').removeClass('active');$this.addClass('active');}else{alert('This option required Select Boxed Layout');}});$('#helix3-boxed').on('change',function(){if($(this).is(':checked')){$('body').addClass('layout-boxed');}else{$('body').removeClass('layout-boxed').removeAttr('style');$('.helix3-bg-images li').removeClass('active');}});});
+
+	</script>
+	<meta content="website" property="og:type"/>
+	<meta content="https://www.ixpug.org/" property="og:url" />
+
+   
+    <link href="/templates/at_law/css/template.css?43784711" rel="stylesheet" type="text/css" />
+<script src="/media/com_uniterevolution2/assets/rs-plugin/js/jquery.themepunch.tools.min.js" defer></script>
+<script src="/media/com_uniterevolution2/assets/rs-plugin/js/jquery.themepunch.revolution.min.js" defer></script>
+<script src="/components/com_sppagebuilder/assets/js/sppagebuilder.js" defer></script>
+
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/bootstrap.min.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/jquery.cookie.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/jquery.sticky.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/main.js?673808885" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/jquery.counterup.min.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/waypoints.min.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/jquery.easing.1.3.min.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/jquery.mixitup.min.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/jquery.stellar.min.js" type="text/javascript" defer></script>
+<script src="https://s3.us-east-2.amazonaws.com/ixpug/js/bootstrap-select.js" type="text/javascript" defer></script>
+		<style>#sp-header #sp-logo{width:25%;}#sp-header #sp-menu{width:75%;}.sp-megamenu-parent .sp-menu-item:first-child a{display:none;}.tp-dottedoverlay{opacity:0.8;}.news-content{margin-left:27%;}</style>
+
+
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-65011181-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
+<!-- Universal Google Analytics Plugin by PB Web Development -->
+
+
+</head>
+<body class="site com-sppagebuilder view-page no-layout no-task itemid-437 en-gb ltr  sticky-header layout-fluid">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe title="IXPUG" src="https://www.googletagmanager.com/ns.html?id=GTM-TKTKT48"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <div class="body-innerwrapper">
+               
+        <section id="sp-top-bar"><div class="container"><div class="row"><div id="sp-top1" class="col-sm-4 col-md-4"><div class="sp-column "><ul class="social-icons"><li><a target="_blank" href="https://twitter.com/IXPUG1"><i class="fa fa-twitter"></i></a></li><li><a target="_blank" href="mailto:info@ixpug.org"><i class="fa fa-envelope"></i></a></li></ul></div></div><div id="sp-top2" class="col-sm-4 col-md-4"><div class="sp-column "></div></div><div id="sp-top3" class="col-sm-4 col-md-4"><div class="sp-column "><div class="sp-module  Lheader"><div class="sp-module-content"><script src='https://www.ixpug.org/templates/at_law/js/jquery.validate.js'></script>
+<ul>
+	<li class="dropdown  pull-right">
+		<span data-toggle="dropdown" class="dropdown-toggle">
+		Log In		<i class="fa fa-user" aria-hidden="true"></i></span>
+		<ul class="dropdown-menu">
+			<li>
+<!--				<form action="" method="post" id="login-form" autocomplete="off">-->
+                            <form method="post" id="login-form" autocomplete="off">
+										<div class="userdata">
+						<div id="form-login-username" class="control-group">
+							<div class="controls">
+								<div class="form-group">
+									<div class="createAcnt">
+															<li>
+									<a target="_blank" href="/join">
+									Create an account</a>
+								</li>
+																</div>
+																	<div class="input-group">
+										<input id="modlgn-username" type="text" name="username" class="form-control" tabindex="0" size="18" placeholder="Username" />
+										<span class="input-group-addon">
+											<span class="fa fa-user hasTooltip" title="Username"></span>
+										</span>
+									</div>
+									<label for="modlgn-username" class="error" style="display:none">Please enter your email address</label>
+																</div>
+							</div>
+						</div>
+						<div id="form-login-password" class="control-group">
+							<div class="controls">
+								<div class="form-group">
+																			<div class="input-group">
+											<input id="modlgn-passwd" type="password" name="password" class="form-control" tabindex="0" size="18" placeholder="Password" />
+											<span class="input-group-addon">
+												<span class="fa fa-lock hasTooltip" title="Password"></span>
+											</span>							
+										</div>
+										<label for="modlgn-passwd" class="error" style="display:none">Please enter your password</label>
+																	</div>
+							</div>
+						</div>
+												<div class="controls">
+							<div id="form-login-submit" class="control-group col-sm-6 pull-left">
+								<div class="controls row">
+									<button type="submit" tabindex="0" name="Submit" class="bttn btn btn-primary">Log in</button>
+								</div>
+							</div>
+														<div id="form-login-remember" class="control-group checkbox col-sm-6 pull-left">
+								<label for="modlgn-remember" class="control-label">
+									<input id="modlgn-remember" type="checkbox" name="remember" class="inputbox" value="yes"/>
+									Remember Me								</label>	
+							</div>
+										
+						</div>
+													<ul class="unstyled">
+							<li class="fstList">Forgot <a class="sp1" href="/login?view=remind"><span>Username</span></a> or <a class="sp2" href="/set-password"><span>Password?</span></a></li>
+							<li><a href="/./unsubscribe" target="_blank"><span>Unsubscribe</span></a></li>
+							</ul>
+							<!--
+							<ul class="unstyled">
+															<li>
+									<a href="/join">
+									Create an account</a>
+								</li>
+															<li>
+									<a href="/login?view=remind">
+									Forgot Username?</a>
+								</li>
+								<li>
+									<a href="/set-password">
+									Forgot Password?</a>
+								</li>
+							</ul>
+						-->
+													<input type="hidden" name="option" value="com_users" />
+						<input type="hidden" name="task" value="user.login" />
+						<input type="hidden" name="return" value="L2Rhc2hib2FyZA==" />
+						<input type="hidden" name="d119afacf75ccb77838ad7659718ad7b" value="1" />					</div>
+									</form>
+			</li>
+		</ul>
+	</li>
+</ul>
+</div></div></div></div></div></div></section><header id="sp-header"><div class="container"><div class="row"><div id="sp-logo" class="col-xs-8 col-sm-2 col-md-2"><div class="sp-column "><a title="IXPUG" class="logo" href="/"><img class="sp-default-logo hidden-xs" src="/images/logo.png" alt="IXPUG"><img class="sp-retina-logo hidden-xs" src="/images/logo.png" alt="IXPUG" width="180" height="68"><img class="sp-default-logo visible-xs" src="/images/logo.png" alt="IXPUG"></a></div></div><div id="sp-menu" class="col-xs-4 col-sm-10 col-md-10"><div class="sp-column ">			<div class='sp-megamenu-wrapper'>
+				<a id="offcanvas-toggler" class="visible-xs" href="#"><i class="fa fa-bars" aria-hidden="true"></i></a>
+				<ul class="sp-megamenu-parent menu-fade hidden-xs"><li class="sp-menu-item current-item active"><a  href="/" >Home</a></li><li class="sp-menu-item"><a  href="/about-ixpug" >About IXPUG</a></li><li class="sp-menu-item"><a  href="/events" >Events</a></li><li class="sp-menu-item"><a  href="/webinar-series" >Webinar Series</a></li><li class="sp-menu-item"><a  href="/resources" >Resources</a></li><li class="sp-menu-item"><a  href="/newsletter" target="_blank" >Newsletter</a></li><li class="sp-menu-item"><a  href="/join" >Join</a></li></ul>			</div>
+		</div></div></div></div></header><section id="sp-page-title"><div class="row"><div id="sp-title" class="col-sm-12 col-md-12"><div class="sp-column "></div></div></div></section><section id="sp-main-body"><div class="row"><div id="sp-component" class="col-sm-12 col-md-12"><div class="sp-column "><div id="system-message-container">
+	</div>
+
+<div id="sp-page-builder" class="sp-page-builder  page-1">
+		
+	<div class="page-content">
+		<section id="lt-slider" class="sppb-section lt-slider" style=""><div class="sppb-row"><div class="sppb-col-sm-12 "><div class="sppb-addon-container sppb-wow fadeInUp" style="" data-sppb-wow-duration="500ms" data-sppb-wow-delay="300ms"><div class="sppb-addon sppb-addon-module "><div class="sppb-addon-content"><!-- START REVOLUTION SLIDER 4.6.5 b2 fullwidth mode -->
+
+<div id="rev_slider_1_1_wrapper" class="rev_slider_wrapper fullwidthbanner-container" style="margin:0px auto;background-color:#E9E9E9;padding:0px;margin-top:0px;margin-bottom:0px;max-height:450px;">
+	<div id="rev_slider_1_1" class="rev_slider fullwidthabanner" style="display:none;max-height:450px;height:450px;">
+<ul>	<!-- SLIDE  1-->
+	<li data-transition="random" data-slotamount="7" data-masterspeed="300"  data-saveperformance="off" >
+		<!-- MAIN IMAGE -->
+		<img src="https://d29tbxcbtlbljy.cloudfront.net/ixpug/images/HPC-Asia-2023.jpg"  alt=""  data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat">
+		<!-- LAYERS -->
+
+		<!-- LAYER NR. 1 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="68"
+			data-y="center" data-voffset="-43"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 5; max-width: auto; max-height: auto; white-space: nowrap;">IXPUG Workshop at HPC Asia 2023
+		</div>
+
+		<!-- LAYER NR. 2 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="8"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">
+		</div>
+
+		<!-- LAYER NR. 3 -->
+		<div class="tp-caption small_light_white tp-fade tp-resizeme"
+			data-x="73"
+			data-y="center" data-voffset="28"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;"><a href='/events/ixpug-hpc-asia-2023' class='btnslider' style="border-color:transparent;background-color:#5aaddd;font-size:16px !important;padding:12px 35px;text-transform:uppercase;">LEARN MORE</a>
+		</div>
+	</li>
+	<!-- SLIDE  2-->
+	<li data-transition="random" data-slotamount="7" data-masterspeed="300"  data-saveperformance="off" >
+		<!-- MAIN IMAGE -->
+		<img src="https://d29tbxcbtlbljy.cloudfront.net/ixpug/images/home_webinar72.jpg"  alt=""  data-bgposition="center top" data-bgfit="cover" data-bgrepeat="no-repeat">
+		<!-- LAYERS -->
+
+		<!-- LAYER NR. 1 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="-50"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 5; max-width: 512px; max-height: 60px; white-space: nowrap;">IXPUG WEBINAR SERIES
+		</div>
+
+		<!-- LAYER NR. 2 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="-10"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">LIVE SESSIONS MONTHLY
+		</div>
+
+		<!-- LAYER NR. 3 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="50"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;"><a href='/webinar-series' class='btnslider'  style="border-color:transparent;background-color:#5aaddd;font-size:16px !important;padding:12px 35px;text-transform:uppercase;">Sign up</a>
+		</div>
+	</li>
+	<!-- SLIDE  3-->
+	<li data-transition="random" data-slotamount="7" data-masterspeed="300"  data-saveperformance="off" >
+		<!-- MAIN IMAGE -->
+		<img src="https://d29tbxcbtlbljy.cloudfront.net/ixpug/images/banner_172.jpg"  alt=""  data-bgposition="center top" data-bgfit="100% 100%" data-bgrepeat="no-repeat">
+		<!-- LAYERS -->
+
+		<!-- LAYER NR. 1 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="-50"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 5; max-width: auto; max-height: auto; white-space: nowrap;">IXPUG RESOURCES
+		</div>
+
+		<!-- LAYER NR. 2 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="-10"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">VIEW AND DOWNLOAD TECHNICAL CONTENT
+		</div>
+
+		<!-- LAYER NR. 3 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="50"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;"><a href='/resources' class='btnslider' style="border-color:transparent;background-color:#5aaddd;font-size:16px !important;padding:12px 35px;text-transform:uppercase;">Get started</a>
+		</div>
+	</li>
+	<!-- SLIDE  4-->
+	<li data-transition="random" data-slotamount="7" data-masterspeed="300"  data-saveperformance="off" >
+		<!-- MAIN IMAGE -->
+		<img src="https://d29tbxcbtlbljy.cloudfront.net/ixpug/images/home_newsletter72.jpg"  alt=""  data-bgposition="center top" data-bgfit="100% 100%" data-bgrepeat="no-repeat">
+		<!-- LAYERS -->
+
+		<!-- LAYER NR. 1 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="-50"
+			data-speed="300"
+			data-start="0"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 5; max-width: auto; max-height: auto; white-space: nowrap;">IXPUG NEWSLETTER
+		</div>
+
+		<!-- LAYER NR. 2 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="-10"
+			data-speed="300"
+			data-start="0"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 6; max-width: auto; max-height: auto; white-space: nowrap;">KEEP CURRENT WITH MONTHLY NEWS
+		</div>
+
+		<!-- LAYER NR. 3 -->
+		<div class="tp-caption ltlargeboldwhite1 tp-fade tp-resizeme"
+			data-x="70"
+			data-y="center" data-voffset="50"
+			data-speed="300"
+			data-start="500"
+			data-easing="Power3.easeInOut"
+			data-splitin="none"
+			data-splitout="none"
+			data-elementdelay="0.1"
+			data-endelementdelay="0.1"
+			 data-endspeed="300"
+
+			style="z-index: 7; max-width: auto; max-height: auto; white-space: nowrap;"><a href='/newsletter' class='btnslider' style="border-color:transparent;background-color:#5aaddd;font-size:16px !important;padding:12px 35px;text-transform:uppercase;">LEARN MORE</a>
+		</div>
+	</li>
+</ul>
+<div class="tp-bannertimer"></div>	</div>
+			
+			<script type="text/javascript">
+
+					
+				/******************************************
+					-	PREPARE PLACEHOLDER FOR SLIDER	-
+				******************************************/
+								
+				 
+						var setREVStartSize = function() {
+							var	tpopt = new Object(); 
+								tpopt.startwidth = 1170;
+								tpopt.startheight = 450;
+								tpopt.container = jQuery('#rev_slider_1_1');
+								tpopt.fullScreen = "off";
+								tpopt.forceFullWidth="off";
+
+							tpopt.container.closest(".rev_slider_wrapper").css({height:tpopt.container.height()});tpopt.width=parseInt(tpopt.container.width(),0);tpopt.height=parseInt(tpopt.container.height(),0);tpopt.bw=tpopt.width/tpopt.startwidth;tpopt.bh=tpopt.height/tpopt.startheight;if(tpopt.bh>tpopt.bw)tpopt.bh=tpopt.bw;if(tpopt.bh<tpopt.bw)tpopt.bw=tpopt.bh;if(tpopt.bw<tpopt.bh)tpopt.bh=tpopt.bw;if(tpopt.bh>1){tpopt.bw=1;tpopt.bh=1}if(tpopt.bw>1){tpopt.bw=1;tpopt.bh=1}tpopt.height=Math.round(tpopt.startheight*(tpopt.width/tpopt.startwidth));if(tpopt.height>tpopt.startheight&&tpopt.autoHeight!="on")tpopt.height=tpopt.startheight;if(tpopt.fullScreen=="on"){tpopt.height=tpopt.bw*tpopt.startheight;var cow=tpopt.container.parent().width();var coh=jQuery(window).height();if(tpopt.fullScreenOffsetContainer!=undefined){try{var offcontainers=tpopt.fullScreenOffsetContainer.split(",");jQuery.each(offcontainers,function(e,t){coh=coh-jQuery(t).outerHeight(true);if(coh<tpopt.minFullScreenHeight)coh=tpopt.minFullScreenHeight})}catch(e){}}tpopt.container.parent().height(coh);tpopt.container.height(coh);tpopt.container.closest(".rev_slider_wrapper").height(coh);tpopt.container.closest(".forcefullwidth_wrapper_tp_banner").find(".tp-fullwidth-forcer").height(coh);tpopt.container.css({height:"100%"});tpopt.height=coh;}else{tpopt.container.height(tpopt.height);tpopt.container.closest(".rev_slider_wrapper").height(tpopt.height);tpopt.container.closest(".forcefullwidth_wrapper_tp_banner").find(".tp-fullwidth-forcer").height(tpopt.height);}
+						};
+						
+						/* CALL PLACEHOLDER */
+						setREVStartSize();
+								
+				
+				var tpj=jQuery;				
+				tpj.noConflict();				
+				var revapi1;
+				
+				
+				
+				tpj(document).ready(function() {
+				
+					
+								
+				if(tpj('#rev_slider_1_1').revolution == undefined){
+					revslider_showDoubleJqueryError('#rev_slider_1_1');
+				}else{
+				   revapi1 = tpj('#rev_slider_1_1').show().revolution(
+					{
+											
+						dottedOverlay:"threexthree",
+						delay:9000,
+						startwidth:1170,
+						startheight:450,
+						hideThumbs:200,
+						
+						thumbWidth:100,
+						thumbHeight:50,
+						thumbAmount:4,
+													
+						simplifyAll:"off",						
+						navigationType:"none",
+						navigationArrows:"solo",
+						navigationStyle:"round",						
+						touchenabled:"on",
+						onHoverStop:"on",						
+						nextSlideOnWindowFocus:"off",
+						
+						swipe_threshold: 75,
+						swipe_min_touches: 1,
+						drag_block_vertical: false,
+																		
+																		
+						keyboardNavigation:"off",
+						
+						navigationHAlign:"center",
+						navigationVAlign:"bottom",
+						navigationHOffset:0,
+						navigationVOffset:20,
+
+						soloArrowLeftHalign:"left",
+						soloArrowLeftValign:"center",
+						soloArrowLeftHOffset:20,
+						soloArrowLeftVOffset:0,
+
+						soloArrowRightHalign:"right",
+						soloArrowRightValign:"center",
+						soloArrowRightHOffset:20,
+						soloArrowRightVOffset:0,
+								
+						shadow:0,
+						fullWidth:"on",
+						fullScreen:"off",
+
+												spinner:"spinner0",
+																		
+						stopLoop:"off",
+						stopAfterLoops:-1,
+						stopAtSlide:-1,
+
+						shuffle:"off",
+						
+						autoHeight:"off",						
+						forceFullWidth:"off",						
+												
+												
+												
+						hideThumbsOnMobile:"off",
+						hideNavDelayOnMobile:1500,
+						hideBulletsOnMobile:"off",
+						hideArrowsOnMobile:"off",
+						hideThumbsUnderResolution:0,
+						
+												hideSliderAtLimit:0,
+						hideCaptionAtLimit:0,
+						hideAllCaptionAtLilmit:0,
+						startWithSlide:0,
+						isJoomla: true
+					});
+					
+					
+					
+									}					
+				});	/*ready*/
+									
+			</script>
+			</div>
+<!-- END REVOLUTION SLIDER -->	</div></div></div></div></div></section><section id="lt-introduction" class="sppb-section " style="margin:0 0 0 0;padding:10px 0;"><div class="sppb-container"><div class="sppb-section-title sppb-text-center"><h1 class="sppb-title-heading" style="margin-top:20px;">IXPUG</h1><p class="sppb-title-subheading" >The Intel eXtreme Performance Users Group (IXPUG) is an independent users group whose mission is to provide a forum for the free exchange of information that enhances the usability and efficiency of scientific and technical applications running on large High Performance Computing (HPC) systems using the Intel® architecture. IXPUG is administered by representatives of member sites that operate large HPC systems.</p></div><div class="sppb-row"><div class="sppb-col-sm-12"><div class="sppb-addon-container lt-intro-sub sppb-wow fadeInDown" style="" data-sppb-wow-duration="500ms"></div></div></div></div></section><section  class="sppb-section " style="margin:0 0 0 0;padding:20px 0 20px 0;color:#ffffff;background-color:#131313;background-image:url(/images/blackstrip72.jpg);background-repeat:no-repeat;background-size:cover;"><div class="sppb-container"><div class="sppb-row"><div class="sppb-col-sm-4"><div class="sppb-addon-container" style=""><div class="sppb-addon sppb-addon-feature sppb-text-center lt-introduction-sub"><div class="sppb-addon-content"><span style="display:inline-block;;"><img class="sppb-img-responsive" src="/images/1.svg" alt=""></span><div class="sppb-addon-text"><h3 class="sppb-feature-box-title"><a title="Events" href="/events">Events</a></h3>
+<a title="View schedule of upcoming IXPUG events" href="/events">View schedule of upcoming IXPUG events</a></div></div></div></div></div><div class="sppb-col-sm-4"><div class="sppb-addon-container" style=""><div class="sppb-addon sppb-addon-feature sppb-text-center lt-introduction-sub"><div class="sppb-addon-content"><span style="display:inline-block;;"><img class="sppb-img-responsive" src="/images/2.svg" alt=""></span><div class="sppb-addon-text"><h3 class="sppb-feature-box-title"><a title="Webinar Series" href="/webinar-series">Webinar Series</a></h3>
+<a title="Join live sessions monthly" href="/webinar-series">Join live sessions monthly</a></div></div></div></div></div><div class="sppb-col-sm-4"><div class="sppb-addon-container" style=""><div class="sppb-addon sppb-addon-feature sppb-text-center lt-introduction-sub"><div class="sppb-addon-content"><span style="display:inline-block;;"><img class="sppb-img-responsive" src="/images/3.svg" alt=""></span><div class="sppb-addon-text"><h3 class="sppb-feature-box-title"><a title="Resources" href="/resources">Resources</a></h3>
+<a title="View and download technical content" href="/resources">View and download technical content</a></div></div></div></div></div></div></div></section><section  class="sppb-section " style="margin:0px 0px 0px 0px;padding:10px 10px 10px 10px;"><div class="sppb-container"><div class="sppb-section-title sppb-text-center"><h3 class="sppb-title-heading" style="font-size:30px;line-height: 30px;">TWEETS</h3></div><div class="sppb-row"><div class="sppb-col-sm-12"><div class="sppb-addon-container" style=""><div class="sppb-addon sppb-addon-module "><div class="sppb-addon-content"><script>
+var getTwitterUrlPath = "https://www.ixpug.org//index.php?option=com_ajax&module=socialfeed&method=getTwitter&format=json";
+</script> 
+<link type="text/css" rel="stylesheet" href="https://www.ixpug.org/modules/mod_socialfeed/assets/css/style.css" />
+<script src="https://www.ixpug.org/modules/mod_socialfeed/assets/js/tweetfeed.js"></script>
+<div class="twitterFeed">
+		<div class="col-sm-4">
+			<div class="tweetItem">
+					<div class="col-sm-12">
+						<a title="Software Dev Tools Post" class="pull-left" href="https://twitter.com/IntelDevTools/status/1600311884296597505" target="_blank">
+							<img style="display:block;width:48px;height:48px" class="iconhover" alt="Basic Image Gallery Post" src="https://pbs.twimg.com/profile_images/1301204365928259584/UaQrPzty_normal.png">
+						</a>
+						<a href="https://twitter.com/IntelDevTools/status/1600311884296597505" target="_blank"  class="home_blog_title">
+							<h4 class="entry-title">Software Dev Tools</h4>
+						</a>
+						<span>Dec 07 2022</span>						
+					</div>
+					<div class="col-sm-12 entry-content">
+						<p>There's still time to register for tomorrow's #oneAPI #DevSummit, where industry leaders and develop... <a target="_blank"  href="https://twitter.com/IntelDevTools/status/1600311884296597505" class="readMore">more</a></p>
+					</div>
+			</div>
+		</div>
+    		<div class="col-sm-4">
+			<div class="tweetItem">
+					<div class="col-sm-12">
+						<a title="Davide Modesti Post" class="pull-left" href="https://twitter.com/davmodesti/status/1600208862698557440" target="_blank">
+							<img style="display:block;width:48px;height:48px" class="iconhover" alt="Basic Image Gallery Post" src="https://pbs.twimg.com/profile_images/1519284540686192641/oVgQux1V_normal.jpg">
+						</a>
+						<a href="https://twitter.com/davmodesti/status/1600208862698557440" target="_blank"  class="home_blog_title">
+							<h4 class="entry-title">Davide Modesti</h4>
+						</a>
+						<span>Nov 22 2022</span>						
+					</div>
+					<div class="col-sm-12 entry-content">
+						<p>RT @davmodesti: Happy to share that our video was awarded in the @APSphysics Gallery of Fluid Motion... <a target="_blank"  href="https://twitter.com/davmodesti/status/1600208862698557440" class="readMore">more</a></p>
+					</div>
+			</div>
+		</div>
+    		<div class="col-sm-4">
+			<div class="tweetItem">
+					<div class="col-sm-12">
+						<a title="Bertrand Mocquet Ph.D. Post" class="pull-left" href="https://twitter.com/BertrandMocquet/status/1600208812652212225" target="_blank">
+							<img style="display:block;width:48px;height:48px" class="iconhover" alt="Basic Image Gallery Post" src="https://pbs.twimg.com/profile_images/1530094243879985152/KCR7VkOz_normal.jpg">
+						</a>
+						<a href="https://twitter.com/BertrandMocquet/status/1600208812652212225" target="_blank"  class="home_blog_title">
+							<h4 class="entry-title">Bertrand Mocquet Ph.D.</h4>
+						</a>
+						<span>Dec 03 2022</span>						
+					</div>
+					<div class="col-sm-12 entry-content">
+						<p>RT @BertrandMocquet: La @LUnionEuropenne, en collaboration avec @eurohpc_com JU, le ministère itali... <a target="_blank"  href="https://twitter.com/BertrandMocquet/status/1600208812652212225" class="readMore">more</a></p>
+					</div>
+			</div>
+		</div>
+      <div class="col-sm-12 viewall-box"><a href="https://twitter.com/IXPUG1" target="_blank">VIEW ALL</a></div>
+</div>
+</div></div></div></div></div></div></section>	</div>
+</div>
+
+</div></div></div></section><footer id="sp-footer"><div class="container"><div class="row"><div id="sp-footer1" class="col-sm-12 col-md-12"><div class="sp-column "><span class="sp-copyright">&copy; 2022 IXPUG. All Rights Reserved | <a href="/privacy" title="Privacy policy">Privacy policy</a></span></div></div></div></div></footer>
+        <div class="offcanvas-menu">
+            <a href="#" class="close-offcanvas"><i class="fa fa-remove" aria-hidden="true"></i></a>
+            <div class="offcanvas-inner">
+                 
+                                    <div class="sp-module "><div class="sp-module-content"><ul class="nav menu mod-list">
+<li class="item-437 default current active"><a href="/" >Home</a></li><li class="item-554"><a href="/about-ixpug" >About IXPUG</a></li><li class="item-553 parent"><a href="/events" >Events</a></li><li class="item-597"><a href="/webinar-series" >Webinar Series</a></li><li class="item-722"><a href="/resources" >Resources</a></li><li class="item-604"><a href="/newsletter" target="_blank" rel="noopener noreferrer">Newsletter</a></li><li class="item-556"><a href="/join" >Join</a></li><li class="item-565 parent"><a href="/dashboard" >Dashboard</a></li></ul>
+</div></div>
+                            </div>
+        </div>
+    </div>
+    <!--div class="template-options">
+	<div class="options-inner">
+		<a class="helix3-toggler" href="#">
+			<i class="fa fa-cog fa-spin"></i>
+		</a>
+		<div class="option-section">
+			<h4>Layout Type</h4>			
+			<div class="checkbox">
+				<label><input type="checkbox" id="helix3-boxed">Enable Boxed Layout</label>
+			</div>
+		</div>
+		<div class="option-section">
+			<h4>Presets Color</h4>
+			<ul class="helix3-presets clearfix">
+										<li data-preset="1" class="helix3-preset1 active">
+							<a href="#" style="background-color: #5AADDD"></a>
+						</li>
+											<li data-preset="2" class="helix3-preset2">
+							<a href="#" style="background-color: #0072bc"></a>
+						</li>
+											<li data-preset="3" class="helix3-preset3">
+							<a href="#" style="background-color: #37b878"></a>
+						</li>
+											<li data-preset="4" class="helix3-preset4">
+							<a href="#" style="background-color: #f26522"></a>
+						</li>
+								</ul>
+		</div>
+
+		<div class="option-section">
+			<h4>Background Image</h4>
+			<ul class="helix3-bg-images clearfix">
+				<li data-bg="http://demo2.ltheme.com/joomla/lt-law/templates/lt_stable/images/backgrounds/1.jpg">
+					<a href="#"><img alt="" src="http://demo2.ltheme.com/joomla/lt-stable/templates/lt_stable/images/backgrounds/1.jpg" class="img-responsive"></a>
+				</li>
+				<li data-bg="http://demo2.ltheme.com/joomla/lt-stable/templates/lt_stable/images/backgrounds/2.jpg">
+					<a href="#"><img alt="" src="http://demo2.ltheme.com/joomla/lt-stable/templates/lt_stable/images/backgrounds/2.jpg" class="img-responsive"></a>
+				</li>
+				<li data-bg="http://demo2.ltheme.com/joomla/lt-stable/templates/lt_stable/images/backgrounds/3.jpg">
+					<a href="#"><img alt="" src="http://demo2.ltheme.com/joomla/lt-stable/templates/lt_stable/images/backgrounds/3.jpg" class="img-responsive"></a>
+				</li>
+				<li data-bg="http://demo2.ltheme.com/joomla/lt-stable/templates/lt_stable/images/backgrounds/4.jpg">
+					<a href="#"><img alt="" src="http://demo2.ltheme.com/joomla/lt-stable/templates/lt_stable/images/backgrounds/4.jpg" class="img-responsive"></a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div-->
+    
+<script>
+    jQuery().ready(function(){
+        jQuery('.discuss-post-login,.discuss-user-reply').hide();
+        jQuery(document).on('click','a.ed-navbar__btn-ask,a[href="#respond"],a.ed-forums-cat-header__btn',function(e){ 
+            jQuery('ul li.dropdown span.dropdown-toggle').trigger('click');
+                e.preventDefault();
+                jQuery('html,body').animate({ scrollTop: 0 }, 'slow');
+                return false;
+        })
+    });
+</script>
+<link href="/templates/at_law/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+</body>
+</html>

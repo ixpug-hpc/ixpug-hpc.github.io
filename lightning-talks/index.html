@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightning Talks | IXPUG</title>
+<meta name="description" content="4:00 Alexander Breuer Title: Best Practices for the Xeon Phi Coprocessor: Tuning SG++, ls1 mardyn and SeisSol In this presentation we show recent advances…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><h1>Lightning Talks</h1></div></header>
+<main class="wrap prose" style="padding-bottom:2rem">
+<h4>4:00 Alexander Breuer</h4>
+<p><em>Title: Best Practices for the Xeon Phi Coprocessor: Tuning SG++, ls1 mardyn and SeisSol</em></p>
+<p>In this presentation we show recent advances of our Intel Parallel Computing Center at Leibniz Supercomputing Centre and Technische Universität München regarding the Xeon Phi coprocessor. A broad field of applications is covered: High-dimensional problems, molecular dynamics and earthquake simulation. The first part of the talk covers characteristic challenges of SG++ and ls1 mardyn. We present solutions and best practices on the coprocessors to exploit the different levels of parallelism at highest performance. Especially novel algorithms to utilize the advanced SIMD capabilities and Phi-specific vector instructions turn out to be of major importance. In the second part we focus on the end-to-end performance tuning of the SeisSol software package. SeisSol simulates dynamic rupture and seismic wave propagation at petascale performance in production runs. Sustained machine-size performance of more than 2 DP-PFLOPS on Stampede for a Landers 1992 earthquake strong-scaling setting conclude the presentation.</p>
+<hr/>
+<h4>4:15 Alexander Gaenko</h4>
+<p><em>Title: Porting GAMESS to Xeon Phi: Advances and Challenges</em></p>
+<p>GAMESS is a freely available, mature, powerful quantum chemistry software package, developed at Ames Laboratory. The GAMESS is parallelized on the process, rather than thread, level, using Generalized Distributed Data Interface (GDDI) library. The GDDI library supports both two-sided (message passing) and one-sided (distributed memory) communication models, and can utilize MPI-1, TCP/IP and/or shared memory underlying transport mechanisms. The support of full-featured OS, TCP/IP stack and shared memory on Intel Xeon Phi makes it a very attractive candidate for running GAMESS in the native mode. The presentation will outline our experience with running quantum many-body methods of GAMESS on Intel Xeon Phi, the use of offload and native modes, the mixed process/tread-based parallelization with and without MPI, the challenges and successes, and the initial performance analysis results</p>
+<hr/>
+<h4>4:30 Milind Girkar</h4>
+<p><em>Title: Explicit Vector Programming</em></p>
+<p>As processor designs have faced increasing power constraints, processor architecture has evolved to offer multiple cores and wider vector execution units on a single die to increase performance. Exploiting these innovations in hardware requires software developers to find the parallelism in their program and to express it in high level programming languages. While constructs to express threaded parallelism to utilize the multiple cores have been available for some time, language level constructs for exploiting the vector execution units have only recently become practical. We show how vector execution can be expressed through the recently published OpenMP 4.0 standard and its implementation in Intel compilers on Intel processors supporting SIMD (Intel SSE4.2, Intel AVX, Intel AVX2, Intel AVX-512) instructions.</p>
+<hr/>
+<h4>4:45 John Michalakes</h4>
+<p><em>Title: Optimizing Weather Model Physics on Phi</em></p>
+<p>I will discuss objectives, challenges, strategies, and experiences porting and optimizing physics packages from the Weather Research and Forecast (WRF) model and the NOAA Non-hydrostatic Multiscale Model (NMM-B) on Xeon Phi. The current focus intra-node, dealing with improving performance on individual Phi processors, but scaling to large numbers of Phi-enabled nodes with whole codes (not just kernels) is the goal.</p>
+<hr/>
+<h4>5:00 Paul Peltz</h4>
+<p><em>Title: Best Practices for Administering a Medium Sized Cluster with Intel Xeon Phi Coprocessors</em></p>
+<p>This work describes the best practices for configuring and managing an Intel Xeon Phi cluster. The Xeon Phi presents a unique environment to the user and preparing this environment requires unique procedures. This work will outline these procedures and provide examples for HPC Administrators to utilize and then customize for their system. Considerable effort has been put forth to help researchers determine how to maximize their performance on the Xeon Phi, but little has been done for the administrators of these systems. Now that the Xeon Phis are being deployed on larger systems, there is a need for information on how to manage and deploy these systems. The information provided here will serve as a supplement to the documentation Intel provides in order to bridge the gap between workstation and cluster deployments. This work is based on the authors experiences deploying and maintaining the Beacon cluster at the University of Tennessee’s Application Acceleration Center of Excellence (AACE).</p>
+<hr/>
+<h4>5:15 James Rosinski</h4>
+<p><em>Title: Porting and Optimizing NOAA/ESRL Weather Models on the Intel Xeon Phi Architecture</em></p>
+<p>NOAA/ESRL is developing a numerical weather forecast model (named NIM) designed to run on a variety of architectures, including traditional CPUs as well as fine-grained hardware including Xeon Phi and GPU. One software constraint to this work is the need for a single-source solution for all supported platforms. In this talk we will describe the software development issues specific to porting and optimizing NIM for the Xeon Phi. In addition to performance results, tradeoffs of the symmetric vs. offload approaches to sharing the workload between the Phi and the host will be described. Issues associated with port validation, communication, and load balancing between host and coprocessor will also be discussed.</p>
+<hr/> </main>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+
+</body>
+</html>

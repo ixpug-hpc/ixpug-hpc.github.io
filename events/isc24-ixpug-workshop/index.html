@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISC 2024 IXPUG Workshop | IXPUG</title>
+<meta name="description" content="Third workshop on Communication, I/O, and Storage at Scale on Next-Generation Platforms – Scalable Infrastructures ISC 2024 IXPUG Workshop Workshop…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/" aria-current="page">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><h1>ISC 2024 IXPUG Workshop</h1></div></header>
+<main class="wrap prose" style="padding-bottom:2rem">
+
+<div>
+<h2><img alt="ISC 2023 IXPUG Workshop" height="160" src="https://d29tbxcbtlbljy.cloudfront.net/ixpug/images/isc_logo_march24-v3.jpg" width="400"/></h2>
+<h2>Third workshop on Communication, I/O, and Storage at Scale on Next-Generation Platforms – Scalable Infrastructures</h2>
+<p><span>ISC 2024 IXPUG Workshop</span></p>
+<hr/>
+<p><strong>Workshop Date/Time:</strong> May 16, 2024 9:00 AM to 1:00 PM</p>
+<p><strong>Location:</strong> Hall Y7 - 2nd Floor, in-person at ISC 2024, Hamburg, Germany</p>
+<p><strong>Agenda:</strong></p>
+<p>All times are shown in CEST / Hamburg Time, UTC+2. Event details are subject to change. Register at: <strong><a href="https://www.isc-hpc.com/registration-2024.html" rel="noopener">https://www.isc-hpc.com/registration-2024.html</a></strong> The workshop is held in conjunction with ISC 2024, Hamburg, Germany. To attend the IXPUG Workshop, you must register for the ISC 2024 Workshop Pass.</p>
+<p>09:00–09:10 a.m. <strong>Welcome and Introduction to IXPUG</strong><br/>Amit Ruhela (Texas Advanced Computing Center (TACC))</p>
+<p><strong>Session 1</strong> | Chair: Amit Ruhela (Texas Advanced Computing Center (TACC))</p>
+<p>09:10-09:40 a.m. <strong>Optimizing Communications and I/O on Aurora for Application Performance</strong> (<a href="/images/docs/isc_2024/Optimizing_Communications_and_IO_on_Aurora.pdf">Slides</a>)<br/>Authors: Kalyan Kumaran, Kevin Harms (Argonne Leadership Computing Facility, Argonne National Laboratory)<br/>Abstract: <em>The Aurora supercomputer at the Argonne Leadership Computing Facility consists of 10,624 nodes, each with two Intel Data Center CPU Max Series CPUs and four Intel Data Center GPU Max Series GPUs. Within a node, Xe Link and PCIe support coherent memory access to all processors. HPE's Slingshot 11 provides adaptive high-bandwidth interconnect between nodes and to the DAOS-based storage sub-system. This talk will discuss experiences in optimizing applications using XeLinks and eight NICs per compute node, as well as efficiently utilizing DAOS storage. We will examine a few example cases taken from work done during the Aurora Early Science Program, the Exascale Computing Project, and Non-Recurring Engineering work.</em></p>
+<p>09:40-10:05 a.m. <strong>Performance Evaluation and Optimization of Seismic Imaging Applications on HBM-Enabled CPUs </strong>(<a href="/images/docs/isc_2024/Seismic_Imaging_Applications_on_HBM-Enabled_CPUs.pdf">Slides</a>)<br/>Authors: Huda Ibeid (Intel Corporation), Pavel Plotnitskii, Kadir Akbudak, Hatem Ltaief, and David Keyes (King Abdullah University of Science &amp; Technology (KAUST))<br/>Abstract: <em>The HBM memory is designed to provide both high bandwidth and low power consumption. In this talk, we will evaluate the improvements brought by the adoption of HBM and explore strategies to maximize the advantages of HBM-enabled CPUs for modeling the 3D acoustic wave equation in the context of seismic modeling. Given the inherent memory-bound nature of the stencil operator in the wave equation, there is significant data movement across the memory subsystem, which could negatively impact the throughput. We exploit the HBM high bandwidth through spatial and temporal data reuse, thus harnessing the performance potential provided by HBM.</em></p>
+<p>10:05 - 10:35 a.m. <strong>Using SYCL for the Next Generation Heterogeneous Systems </strong>(<a href="/images/docs/isc_2024/Using_SYCL_for_the_next_generation_heterogeneous_systems.pdf">Slides</a>)<br/>Presenter: Mehdi Goli (Codeplay Software)<br/>Abstract: <em>In order to empower software developers to leverage the full potential of the modern complex heterogeneous HPC systems, a suitable parallel heterogeneous programming model is essential. SYCL is one of the solutions to this challenge, reducing boilerplate by using the expressive power of modern C++, yet allowing users close-to-metal access to their platform. As an open standard maintained by the Khronos group, SYCL provides portability across many different architectures and vendors from a single set of standard C++ code. This versatility makes SYCL ideally suited to be used across a wide range of different applications and performance libraries. In this talk, we are going to explain how to leverage SYCL to develop performance-portable libraries targeting a variety of hardware targets. Using the oneMKL interface library as an example, we are going to demonstrate how these libraries can be used to make HPC applications using discrete Fourier transforms (DFTs) such as GROMACS, or AI applications such as llama.cpp portable across different hardware targets. But SYCL can not only be used to program CPUs, FPGAs and GPUs, it can also be used to integrate new hardware building blocks found in next-generation HPC platforms into a user-friendly programming model. Using the example of Processing in Memory, we are going to demonstrate how SYCL can be extended to integrate such specialized hardware.<br/></em></p>
+<p>10:35-11:00 a.m. <strong>High Performance Fabric Support in DAOS </strong>(<a href="/images/docs/isc_2024/High_Performance_Fabric_Support_in_DAOS.pdf">Slides</a>)<br/>Authors: Michael Hennecke, Alexander Oganezov, Jerome Soumagne, John Carrier, and Joseph Moore (Intel Corporation)<br/>Abstract: <em>The Distributed Asynchronous Object Storage (DAOS) is an open source scale-out storage system that is designed from the ground up to support Storage Class Memory (SCM) and NVMe storage in user space. DAOS can run over any TCP network, but can also take advantage of high performance fabrics like InfiniBand, Slingshot, or Omni-Path. This paper describes the networking architecture of DAOS, and discusses scaling and performance aspects of running DAOS over those high performance fabrics.</em></p>
+<p><strong><span>(11:00 -11:30 a.m. Coffee Break)</span></strong></p>
+<p><strong>Session 2</strong> | Chair: David Martin (Argonne Leadership Computing Facility, Argonne National Laboratory)</p>
+<p>11:30 -12:15 p.m. <strong>Intel Keynote: Pitfalls and Key Learnings for Performance Modeling </strong>(<a href="/images/docs/isc_2024/IXPUG_pthierry.pdf">Slides</a>)<br/>Presenter: Philippe (Phil) Thierry (Intel Corporation)<br/>Authors: Philippe (Phil) Thierry, Cedric Andreolli, Sai Chenna, Fabrice Dupros, Sunny Gogar, Sylvain Jubertie, Nalini Kumar, Amine Mrabet, and Mariam Umar (Intel Corporation)<br/>Abstract: <em>In this presentation, we'll look at the various aspects of application performance prediction at different scales and depending on the desired objective.All too often, performance prediction is seen as a simplistic step, whether in the design of processors and large systems, or in calls for tenders. In practice, it remains extremely difficult to predict the behavior of a complete application on a very large scale. In recent years, this complexity has increased still further, with highly heterogeneous machines in terms of computing and communications, and the arrival of new AI applications. As ever, precision and performance remain two orthogonal concepts, and many approximations are needed to make predictions simply feasible.</em></p>
+<p>12:15-12:35 p.m. <strong>HPC Experiences with Intel GPU Max for Deep Learning at Scale </strong>(<a href="/images/docs/isc_2024/HPC_Experiences_with_Intel_GPU_Max.pdf">Slides</a>)<br/>Authors: Nicholas Charron (Zuse Institute Berlin (ZIB)), Steffen Christgau (Zuse Institute Berlin (ZIB))<br/>Abstract: <em>With the increasing GPU-vendor diversity in HPC centers and with the growing importance of ML/AI in applications in HPC, the question arises how frameworks from the ML/AI domain support GPUs from the different vendors. In addition, the growing size of the employed models requires distributed tasks. Within this talk, we put the focus on using the Intel GPU Max and the Nvidia A100 and compare their training and inference performance for different models as well as their usage with AI/ML frameworks. Besides the performance comparison we shed light on the peculiarities of the Intel GPU Max usage in practice.</em></p>
+<p>12:35-12:55 p.m. <strong>Investigating the Performance of LLVM-based Intel Fortran Compiler (ifx) </strong>(<a href="/images/docs/isc_2024/Investigating_the_perfomance_of_LLVM-based_IFX.pdf">Slides</a>)<br/>Presenter: Dhani Ruhela (Westwood High School)<br/>Abstract: <em>LLVM is a free, open-source compiler framework for programmatically generating machine-native code. Developers nowadays are increasingly embracing LLVM to develop new languages or modify existing ones. LLVM-based compilers enable shorter build of compilers that are portable across various platforms, easy to maintain, and extensively optimized for the target systems. Intel oneAPI moved to an LLVM infrastructure with C (icx) and C++ (icpx) compilers in the 2021.3 release and a Fortran compiler (ifx) in the 2023.0 release. According to Intel, the LLVM-based compilers are packed with advanced language features and deliver the absolute best performance for various applications on Intel architectures. The LLVM-based Intel compilers have been extensively tuned for the 4th Gen Intel® Xeon Scalable processors (code-named Sapphire Rapids), Intel® Xeon CPU Max Series (code-named Sapphire Rapids HBM) and the Intel® Data Center GPU Max Series (code-named Ponte Vecchio). In this work, I aim to explore the features and performance of LLVM-based compilers compared with legacy compilers on three machine architectures, i.e. Sapphire Rapids with DDR5, Sapphire Rapids with HBM, and Intel Cascade Lake. To my best belief, this is the first extensive study that uncovers the potential of LLVM-based Intel compilers with eight scientific representative codes and demonstrates up to 17% performance improvements with Inter Fortran compiler (ifx) on Intel architectures.</em></p>
+<p>12:55-1:00 p.m. <strong>Workshop Closing Remarks</strong><br/>David Martin (Argonne Leadership Computing Facility, Argonne National Laboratory)</p>
+
+<p><strong>Event Description:</strong></p>
+<p>Next-generation HPC platforms have to deal with increasing heterogeneity in their subsystems. These subsystems include internal high-speed fabrics for inter-node communication; storage system integrated with programmable data processing units (DPUs) and infrastructure processing units (IPUs) to support software-defined networks; traditional storage infrastructures with global parallel POSIX-based filesystems complemented with scalable object stores; and heterogeneous compute nodes configured with a diverse spectrum of CPUs and accelerators (e.g., GPU, FPGA, AI processors) having complex intra-node communication.</p>
+<p>The workshop intends to attract system architects, code developers, research scientists, system providers, and industry luminaries who are interested in learning about the interplay of next-generation hardware and software solutions for communication, I/O, and storage subsystems tied together to support HPC and data analytics at the systems level, and how to use them effectively. The workshop will provide the opportunity to assess technology roadmaps to support AI and HPC at scale, sharing users’ experiences with early-product releases and providing feedback to technology experts. The overall goal is to make the ISC community aware of the emerging complexity and heterogeneity of upcoming communication, I/O, and storage subsystems as part of next-generation system architectures and inspect how these components contribute to scalability in both AI and HPC workloads.</p>
+<p><strong>Workshop Format:</strong></p>
+<p>The workshop will have a keynote, full (30 min) talks and lightning talks (10-15 min). While in-person presentations are preferred, pre-recorded videos will be allowed as presentations in exceptional cases.</p>
+<p><strong>Call for Submissions:</strong></p>
+<p>The submission process will close on March 15, 2024 AoE (updated!). All submitters should provide content that represents an Extended Abstract, max. 6-12 pages in LNCS format via the IXPUG EasyChair <strong><a href="https://easychair.org/cfp/ISC-2024-IXPUG-Workshop" rel="noopener">https://easychair.org/cfp/ISC-2024-IXPUG-Workshop</a></strong>. Notifications will be sent to submitters by March 22, 2024 AoE. The page limit is 12 pages for each paper with 2 possible extra pages after the review to address the reviewer's comments. The page limit includes bibliography and appendices.</p>
+<p><strong>Topics of Interest are (but not limited to):</strong></p>
+<ul>
+<li>Holistic view on performance of next-generation platforms (with emphasis on communication, I/O, and storage at scale)</li>
+<li>Application-driven performance analysis with various HPC fabrics</li>
+<li>Software-defined networks in HPC environments</li>
+<li>Experiences with emerging scalable storage concepts, e.g., object stores using next-generation HPC fabrics</li>
+<li>Performance tuning on heterogeneous platforms from multiple vendors including impact of I/O and storage</li>
+<li>Performance and portability using network programmable devices (DPU, IPU)</li>
+<li>Best practice solutions for application programming with complex communication, I/O, and storage at scale</li>
+</ul>
+<p><strong>Keywords:</strong><br/>high-performance fabrics, data and infrastructure processing units, scalable object stores as HPC storage subsystems, heterogeneous data processing, holistic system view on scalable HPC infrastructures</p>
+<p><strong>Review Process:</strong><br/>All submissions within the scope of the workshop will be peer-reviewed and will need to demonstrate the high quality of the results, originality and new insights, technical strength, and correctness. We apply a standard single-blind review process, i.e., the authors will be known to reviewers. The assignment of reviewers from the Program Committee will avoid conflicts of interest.</p>
+<p><strong>Important Dates:</strong></p>
+<ul>
+<li>Deadline for submissions: <strong>March 15, 2024 (updated!)</strong></li>
+<li>Acceptance notification: <strong>March 22, 2024</strong></li>
+<li>Camera ready presentation: <strong>May 10, 2024</strong></li>
+<li>Workshop date: <strong>May 16, 2024</strong></li>
+</ul>
+<p><strong>Organizers:</strong></p>
+<ul>
+<li>Hatem Ltaief, King Abdullah University of Science &amp; Technology</li>
+<li>David Martin, Argonne Leadership Computing Facility</li>
+<li>Amit Ruhela, Texas Advanced Computing Center (TACC)</li>
+</ul>
+<p><strong>Program Committee:</strong></p>
+<ul>
+<li>Aksel Alpay, Heidelberg University</li>
+<li>Glenn Brook, Cornelis Networks</li>
+<li>Steffen Christgau, Zuse Institute Berlin</li>
+<li>Toshihiro Hanawa, The University of Tokyo</li>
+<li>Clayton Hughes, Sandia National Laboratories</li>
+<li>Nalini Kumar, Intel Corporation</li>
+<li>James Lin, Shanghai Jiao Tong University</li>
+<li>Hatem Ltaief, King Abdullah University of Science &amp; Technology</li>
+<li>David Martin, Argonne National Laboratory</li>
+<li>Christopher Mauney, Los Alamos National Laboratory</li>
+<li>Amit Ruhela, Texas Advanced Computing Center (TACC)</li>
+</ul>
+<p><strong>Contact:</strong></p>
+<p>Please contact <strong><a href="mailto:events@ixpug.org">events@ixpug.org</a></strong> with any general questions.</p>
+</div> </main>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+
+</body>
+</html>

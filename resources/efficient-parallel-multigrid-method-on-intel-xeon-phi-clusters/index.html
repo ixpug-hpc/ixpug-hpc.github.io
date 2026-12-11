@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Parallel Multigrid Method on Intel Xeon Phi Clusters | IXPUG</title>
+<meta name="description" content="The parallel multigrid method is expected to play an important role in scientific computing on exa-scale supercomputer systems for solving large-scale…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<nav class="site" aria-label="Main"><div class="wrap"><a class="brand" href="/">IXPUG</a><a href="/">Home</a><a href="/about-ixpug/">About IXPUG</a><a href="/events/">Events</a><a href="/webinar-series/">Webinar Series</a><a href="/resources/" aria-current="page">Resources</a><a href="/newsletter/">Newsletter</a><a href="/join/">Join</a></div></nav>
+<header class="page"><div class="wrap"><p class="lede" style="margin:0"><a href="/resources/">All resources</a></p><h1>Efficient Parallel Multigrid Method on Intel Xeon Phi Clusters</h1></div></header>
+<main class="wrap prose" style="padding-bottom:2rem"><p>The parallel multigrid method is expected to play an important role in scientific computing on exa-scale supercomputer systems for solving large-scale linear equations with sparse matrices. Because solving sparse linear systems is a very memory-bound process, efficient method for storage of coefficient matrices is a crucial issue. In the previous works, authors implemented sliced ELL method to parallel conjugate gradient solvers with multigrid preconditioning (MGCG) for the application on 3D groundwater flow through heterogeneous porous media (pGW3D-FVM), and excellent performance has been obtained on large-scale multicore/manycore clusters. In the present work, authors introduced SELL-C-s to the MGCG solver, and evaluated the performance of the solver with various types of OpenMP/MPI hybrid parallel programing models on the Oakforest-PACS (OFP) system at JCAHPC using up to 1,024 nodes of Intel Xeon Phi. Because SELL-C-s is suitable for wide-SIMD architecture, such as Xeon Phi, improvement of the performance over the sliced ELL was more than 20%. This is one of the first examples of SELL-C-s applied to forward/backward substitutions in ILU-type smoother of multigrid solver. Furthermore, effects of IHK/McKernel has been investigated, and it achieved 11% improvement on 1,024 nodes.</p><p><a class="btn primary" href="/resources/download/efficient-parallel-multigrid-method-on-intel-xeon-phi-clusters.pdf">Download</a></p><dl class="facts"><dt>Event Name</dt><dd><p> IXPUG Workshop at HPC Asia 2021</p></dd>
+<dt>Keywords</dt><dd><p>Multigrid Methods,Geometrical Multigrid,Algebraic Multigrid,Oakforest-PACs,Weak Scaling,Flat MPI</p></dd>
+<dt>Video Name</dt><dd><p>
+<a href="https://youtu.be/moAe8T4CzBY" rel="noopener">Efficient Parallel Multigrid Method on Intel Xeon Phi Clusters</a> </p></dd>
+</dl></main>
+<footer class="site"><div class="wrap">Restored copy of the IXPUG website. Contact: <a href="mailto:info@ixpug.org">info@ixpug.org</a> · <a href="mailto:events@ixpug.org">events@ixpug.org</a></div></footer>
+
+</body>
+</html>
